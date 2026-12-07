@@ -1,0 +1,90 @@
+{
+  "version": "0.1.15",
+  "atari_zip_sha256": "7219858cb15710e91dcbb35aaae602981a8fc869811cef049c3733775c658f99",
+  "local_games": [
+    {
+      "id": "strigoi",
+      "title": "LA NOCHE DE LOS STRIGOI",
+      "platform": "ATARI 130XE · 8 BITS",
+      "kind": "atari",
+      "source": "atari_zip",
+      "rom_name": "La Noche de los Strigoi.xex",
+      "rom_sha256": "76cb585737bde2cb14e5f41c904a6ab8c2452cc67a9c629e8499c4dba4d4e6c3",
+      "rom_ext": "xex",
+      "cover_name": "Strigoi_caratula_oficial.jpg",
+      "cover_sha256": "7c0ade48bd9a954f0373f4e949a41e6473efc4be4b1b1bd798e55aaaa01fb2de",
+      "cover_ext": "jpg",
+      "format": "XEX"
+    },
+    {
+      "id": "sdi86",
+      "title": "SDI'86: PROTOCOLO FINAL",
+      "platform": "ATARI 130XE · 8 BITS",
+      "kind": "atari",
+      "source": "atari_zip",
+      "rom_name": "SDI'86 PROTOCOLO FINAL.xex",
+      "rom_sha256": "da0b6694f7c7df324f2b9c8965258ee321e3bc3fc9f01732fc11a21d4bdcc52e",
+      "rom_ext": "xex",
+      "cover_name": "SDI86_caratula_oficial.png",
+      "cover_sha256": "5b810c049e5be8ed961196a44f6ae2504c24a00a53e6c1f4477ccfef3eec9534",
+      "cover_ext": "png",
+      "format": "XEX"
+    },
+    {
+      "id": "vortice_5",
+      "title": "VÓRTICE 5: CORAZÓN DE ACERO",
+      "platform": "ATARI 130XE · 8 BITS",
+      "kind": "atari",
+      "source": "atari_zip",
+      "rom_name": "Vórtice 5 - Corazón de Acero.xex",
+      "rom_sha256": "7fa09177294f9fa2b643a8a828acc4e06ce57ca51eda59cf1f8082451b7b9fad",
+      "rom_ext": "xex",
+      "cover_name": "Vórtice 5_ Corazón de acero.png",
+      "cover_sha256": "86499eaf13a724b525f2fbfbb2ea23db77ea1423e2042031bb23265a66b42abd",
+      "cover_ext": "png",
+      "format": "XEX"
+    },
+    {
+      "id": "vortice_6",
+      "title": "VÓRTICE 6: CORAZÓN DEL VACÍO",
+      "platform": "ATARI 130XE · 8 BITS",
+      "kind": "atari",
+      "source": "atari_zip",
+      "rom_name": "Vórtice 6 - Corazón del Vacío.car",
+      "rom_sha256": "6461f020a6e339973b32077c1ac84e2c5190c9ef13ecc22fbb09a171e202d278",
+      "rom_ext": "car",
+      "cover_name": "Vórtice 6.png",
+      "cover_sha256": "a4bbc4b4d6b31ad6aa2219d7a2f5e186e21efa7e9a1beaa81649e44499c224cf",
+      "cover_ext": "png",
+      "format": "CAR 42 / Atarimax 1MB"
+    },
+    {
+      "id": "zak_attack",
+      "title": "ZAK ATTACK",
+      "platform": "ATARI 130XE · 8 BITS",
+      "kind": "atari",
+      "source": "atari_zip",
+      "rom_name": "Zak Attack.xex",
+      "rom_sha256": "9456dd255e5a157a746c2e8ca725f098f36ce0277cf05457ef8fdf56b5b4f109",
+      "rom_ext": "xex",
+      "cover_name": "Zak Attack.png",
+      "cover_sha256": "a8537d279545137ea4499b915f499f33684a6671a57ce045805c8797a0e4adbc",
+      "cover_ext": "png",
+      "format": "XEX"
+    },
+    {
+      "id": "willow_sms",
+      "title": "WILLOW'S FLATULENT ADVENTURE",
+      "platform": "SEGA MASTER SYSTEM",
+      "kind": "sms",
+      "source": "individual",
+      "rom_name": "Willows_Flatulent_Adventure.sms",
+      "rom_sha256": "10f420975e654e1cbc8b7e6477b3e428d457e53668941cd42dbcd0fd5458e9cd",
+      "rom_ext": "sms",
+      "cover_name": "Willows_Flatulent_Adventure.png",
+      "cover_sha256": "cafa94cb674e2588be64d7674e60a53bd313bc922bbf19da2d82b3748e368900",
+      "cover_ext": "png",
+      "format": "SMS"
+    }
+  ]
+}

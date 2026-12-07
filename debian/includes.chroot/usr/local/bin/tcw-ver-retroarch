@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Inspeccion de la configuracion global y del estado real de Vulkan/GL.
+set -u
+CFG=/home/arcade/.config/retroarch/retroarch.cfg
+LOG=/home/arcade/.local/state/tcw-arcade/retroarch.log
+printf '%s\n' '=== Configuracion global RetroArch (perfil del usuario arcade) ==='
+if [[ -r "$CFG" ]]; then
+  grep -E '^(video_driver|video_fullscreen|video_windowed_fullscreen|audio_driver|input_driver|input_joypad_driver) =' "$CFG" || true
+else
+  echo "Todavia no se ha generado el perfil personal: $CFG"
+fi
+printf '%s\n' '=== Diagnostico OpenGL ==='
+if [[ -n "${DISPLAY:-}" ]] && command -v glxinfo >/dev/null 2>&1; then timeout 8 glxinfo -B 2>&1 || true; else echo 'X11 no disponible en esta terminal'; fi
+printf '%s\n' '=== Diagnostico Vulkan ==='
+if command -v vulkaninfo >/dev/null 2>&1; then timeout 8 vulkaninfo --summary 2>&1 | head -n 100 || true; else echo 'vulkaninfo no disponible'; fi
+printf '%s\n' '=== Ultimas 100 lineas del log RetroArch ==='
+if [[ -f "$LOG" ]]; then tail -n 100 "$LOG"; else echo "Sin registro RetroArch: $LOG"; fi

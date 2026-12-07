@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set +e
+printf '====== TCW Arcade OS: diagnóstico de arranque ======\n'
+printf 'Fecha: '; date -Is
+printf '\n[Kernel y sistema]\n'; uname -a
+printf '\n[Servicio del selector]\n'; systemctl status tcw-arcade-kiosk.service --no-pager -l -n 25
+printf '\n[TTY1 enmascarado / consola de recuperacion tty3]\n'; systemctl is-enabled getty@tty1.service getty@tty3.service
+printf '\n[Ejecutable y sesion PAM]\n'; ls -l /usr/local/bin/tcw-arcade-autostart /etc/systemd/system/tcw-arcade-kiosk.service /home/arcade/.hushlogin
+printf '\n[Sesiones y Xorg]\n'; loginctl list-sessions --no-pager; pgrep -af 'Xorg|startx|tcw-arcade|selector.py' || true
+printf '\n[Binarios]\n'; command -v startx; command -v Xorg; command -v python3
+printf '\n[Supervisor, 100 últimas líneas]\n'; tail -n 100 /home/arcade/.local/state/tcw-arcade/arranque.log 2>&1
+printf '\n[Selector, 60 últimas líneas]\n'; tail -n 60 /home/arcade/.local/state/tcw-arcade/selector.log 2>&1
+printf '\n[Xorg logs]\n'; for f in /home/arcade/.local/share/xorg/Xorg.0.log /home/arcade/.local/share/xorg/Xorg.0.log.old; do if [ -f "$f" ]; then tail -n 80 "$f"; fi; done
+printf '\n[Servicio grafico (journal)]\n'; journalctl -b -u tcw-arcade-kiosk.service --no-pager -n 80 2>&1
+printf '\n[Últimos mensajes]\n'; journalctl -b --no-pager -n 50 2>&1
+
+printf '\n[Audio RetroArch]\n'
+grep -E '^audio_(driver|enable|mute_enable|volume|sync) =' /opt/tcw-arcade-os/retroarch/retroarch.cfg 2>/dev/null || true
+aplay -l 2>&1 || true
+tail -100 /home/arcade/.local/state/tcw-arcade/retroarch.log 2>/dev/null || true
+
+printf '\n[TCW 0.1.16.10 / sin forzado global de modo Xorg]\n'
+printf 'La resolución procede de EDID/Xorg; el fullscreen lo gestiona cada aplicación.\n'
+printf '\n[Modo real Xorg - en la propia sesión del selector]\n'
+cat /home/arcade/.local/state/tcw-arcade/resolucion.txt 2>/dev/null || true
+cat /home/arcade/.local/state/tcw-arcade/video.log 2>/dev/null || true
+printf '\n[Kernel activo y otros kernels]\n'
+uname -r
+ls -1 /boot/vmlinuz-* 2>/dev/null || true
+printf '\n[GPU y módulo efectivo]\n'
+lspci -nnk 2>/dev/null | grep -i -A 5 -E 'VGA compatible|Display controller|3D controller' || true
+lsmod 2>/dev/null | grep -E '^(amdgpu|radeon|i915|xe|nouveau|xpad|hid)' || true
+printf '\n[Render OpenGL - ejecutar dentro de la sesión X11]\n'
+if [ -n "${DISPLAY:-}" ]; then glxinfo -B 2>&1 || true; else echo 'Inicie esta prueba dentro de la sesión X11 de arcade'; fi
+printf '\n[USB y mandos]\n'
+lsusb 2>&1 || true
+ls -l /dev/input/by-id/ /dev/input/by-path/ 2>&1 || true
+printf '\n[Permisos usuario arcade]\n'
+id arcade || true
+printf '\n[Radios: Wi-Fi bloqueado, Bluetooth disponible]\n'
+rfkill list 2>&1 || true
+printf '\n[Perfiles RetroArch]\n'
+find /opt/tcw-arcade-os/retroarch/autoconfig -maxdepth 2 -name '*.cfg' 2>/dev/null | wc -l
+
+printf '\n[OPEN ARCADE / últimos 80 registros]\n'
+tail -n 80 /home/arcade/.local/state/tcw-arcade/open_arcade.log 2>/dev/null || true
+printf '\n[RetroArch: configuración global activa]\n'
+grep -E '^(video_driver|video_fullscreen|video_windowed_fullscreen|input_driver|input_joypad_driver)' /home/arcade/.config/retroarch/retroarch.cfg 2>/dev/null || true

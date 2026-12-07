@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Lanzador supervisado sin agetty, login, MOTD ni stdout visible.
+# Lo ejecuta systemd con PAMName=login en tty1 como usuario arcade.
+set -u
+umask 077
+export HOME="${HOME:-/home/arcade}"
+cd /opt/tcw-arcade-os || cd "$HOME" || exit 1
+LOGDIR="$HOME/.local/state/tcw-arcade"
+mkdir -p "$LOGDIR" 2>/dev/null || true
+LOG="$LOGDIR/arranque.log"
+exec >>"$LOG" 2>&1
+printf '\n======= TCW ARCADE OS / arranque %s =======\n' "$(date -Is)"
+printf 'usuario=%s tty=%s display=%s xdg_session=%s\n' "$(id -un)" "$(tty 2>/dev/null || true)" "${DISPLAY:-no}" "${XDG_SESSION_ID:-no}"
+printf 'Comprobando Xorg, startx, Pygame...\n'
+command -v startx || true
+command -v Xorg || true
+/usr/bin/python3 -c 'import pygame; print("pygame:", pygame.version.ver)' || true
+
+tries=0
+while :; do
+  tries=$((tries + 1))
+  # Ningun fallo ni reintento escribe en la consola visible.
+  # Los mensajes y excepciones solo se guardan en ~/.local/state/tcw-arcade.
+  echo "--- Intento $tries de iniciar Xorg/Pygame: $(date -Is) ---"
+  if command -v startx >/dev/null 2>&1; then
+    # PAM/logind y TTYPath=tty1 vienen de tcw-arcade-kiosk.service.
+    startx /usr/local/bin/tcw-arcade-session -- :0 vt1 -keeptty -nolisten tcp
+    rc=$?
+  else
+    echo 'ERROR: no se encontró startx (paquete xinit).'
+    rc=127
+  fi
+  echo "Xorg/sesión terminó ($rc). Se reintentará automáticamente. $(date -Is)"
+  # Error persistente: se guarda el diagnóstico, sin ofrecer shell interactiva.
+  sleep 4
+done

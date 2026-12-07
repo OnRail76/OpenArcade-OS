@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Arranque kiosco y diagnósticos, sin necesidad de abrir el escritorio.
+set -u
+xset s off -dpms >/dev/null 2>&1 || true
+# Cada aplicación administra su propia pantalla; NO cambiar la resolución física.
+# xrandr queda disponible para diagnóstico manual, nunca en el arranque.
+# X11 bridge: preserve exactly the Plymouth background, without cropping.
+# It appears until Pygame paints the actual game catalog.
+if command -v feh >/dev/null 2>&1; then
+  feh --no-fehbg --bg-max --image-bg black \
+    /usr/share/plymouth/themes/tcw-arcade/splash-complete.png >/dev/null 2>&1 || true
+else
+  xsetroot -solid '#030712' >/dev/null 2>&1 || true
+fi
+LOG_DIR="${HOME:-/home/arcade}/.local/state/tcw-arcade"
+mkdir -p "$LOG_DIR" || true
+LOG="$LOG_DIR/selector.log"
+printf '\n=== TCW Arcade OS / sesión %s ===\n' "$(date -Is)" >> "$LOG"
+echo "Pantalla: ${DISPLAY:-no disponible}" >> "$LOG"
+# X11 sin gestor de ventanas NO garantiza que se atienda _NET_WM_STATE_FULLSCREEN.
+# Openbox no abre escritorio ni panel: solo gestiona ventana/foco/pantalla completa.
+if command -v openbox >/dev/null 2>&1; then
+  openbox --sm-disable >> "$LOG_DIR/openbox.log" 2>&1 &
+  WM_PID=$!
+  trap 'kill "$WM_PID" 2>/dev/null || true' EXIT
+  for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    if xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q 'window id'; then
+      echo "Gestor X11 Openbox activo (PID $WM_PID)" >> "$LOG"
+      break
+    fi
+    sleep 0.2
+  done
+fi
+if ! xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q 'window id'; then
+  echo 'AVISO: no hay gestor X11 funcional; RetroArch puede no entrar en fullscreen.' >> "$LOG"
+fi
+while true; do
+  echo "Inicio del selector: $(date -Is)" >> "$LOG"
+  echo "Diagnóstico de vídeo previo: DISPLAY=${DISPLAY:-none}, VT=$(fgconsole 2>/dev/null || echo desconocida)" >> "$LOG"
+  xprop -root _NET_SUPPORTING_WM_CHECK >> "$LOG" 2>&1 || true
+  xrandr --current 2>&1 | head -n 25 >> "$LOG" || true
+  /usr/bin/python3 /opt/tcw-arcade-os/selector.py >> "$LOG" 2>&1
+  rc=$?
+  echo "Selector terminó con código $rc: $(date -Is)" >> "$LOG"
+  echo "VT tras selector: $(fgconsole 2>/dev/null || echo desconocida)" >> "$LOG"
+  sleep 2
+done

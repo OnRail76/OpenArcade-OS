@@ -1,0 +1,2 @@
+Copia aquí las carátulas PNG originales con los nombres indicados en catalog.json.
+No se han incluido portadas inventadas ni capturas falsas.

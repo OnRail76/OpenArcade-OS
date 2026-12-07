@@ -1,0 +1,14 @@
+#!/bin/sh
+# Modo sin red operativo: no pretende ser aislamiento físico garantizado.
+set -eu
+for iface in /sys/class/net/*; do
+  name="${iface##*/}"
+  [ "$name" = lo ] && continue
+  /sbin/ip link set dev "$name" down || true
+done
+if command -v rfkill >/dev/null 2>&1; then
+  rfkill block wlan || true
+  rfkill block wwan || true
+  rfkill unblock bluetooth || true
+  # Bluetooth HID es entrada local, no acceso a Internet. NO bloquearlo.
+fi

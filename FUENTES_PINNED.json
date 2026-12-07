@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-11-22",
+  "repos": [
+    {
+      "full_name": "OnRail76/Contacto-2010",
+      "tag": "v1.3",
+      "commit": "c840186df3c4896961fea117a252db05d79c4664",
+      "cover": "CONTACTO_2010_CARATULA_OFICIAL_4K.png",
+      "cover_sha256": "9311af409463db1649bd5d618df78b383d75d3d0b0e312ac2c4726abf8e8e86f",
+      "source_note": "v1.3 oficial con corrección de logo posterior a etiqueta",
+      "logo_git_blob_sha": "4b2094c6e3463b4813273e403ca502ee60d74b0d"
+    },
+    {
+      "full_name": "OnRail76/Circo-Dimensional-2",
+      "tag": "v1.0.0",
+      "commit": "596321be11ae19bd143a5606ccca7a225e9a9b46",
+      "cover": "caratula_oficial.png",
+      "cover_sha256": "2c66f203a60a8d2779396f4bf47188dfc773159d3ff448300c6586bcf956d0d0"
+    }
+  ]
+}

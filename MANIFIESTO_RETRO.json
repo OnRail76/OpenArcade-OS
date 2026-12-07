@@ -1,0 +1,167 @@
+{
+  "verified_at": "2026-11-29",
+  "fuse_libretro_commit": "e997e2bc32c888348f862f69f2c53babfedf7791",
+  "games": [
+    {
+      "id": "circo_dimensional",
+      "title": "CIRCO DIMENSIONAL",
+      "platform": "ZX SPECTRUM 48K",
+      "version": "v1.1",
+      "file": "juego.tap",
+      "rom_name": "CIRCO_DIMENSIONAL_48K_v1.1.tap",
+      "rom_url": "https://github.com/OnRail76/Circo-Dimensional/releases/download/v1.1/CIRCO_DIMENSIONAL_48K_v1.1.tap",
+      "rom_sha256": "9105d9679319aae0f4de445142276c1bfe7c65df36993e6f86ad87ddfa03dac1",
+      "cover_name": "CARATULA_CIRCO_DIMENSIONAL.png",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/Circo-Dimensional/cb649c9376397de6b5a105cd80b3e07e402f96df/arte/Caratula_Circo_Dimensional_Tony_C_Ware.png",
+      "cover_git_blob_sha": "eff28e40a9234b9260c280bb8de244e5a2d75694"
+    },
+    {
+      "id": "grit_claymore",
+      "title": "GRIT CLAYMORE",
+      "platform": "ZX SPECTRUM 48K",
+      "version": "v1.14",
+      "file": "juego.tap",
+      "rom_name": "GRIT_CLAYMORE_V1.14_48K.tap",
+      "rom_url": "https://github.com/OnRail76/Grit-Claymore/releases/download/v1.14/GRIT_CLAYMORE_V1.14_48K.tap",
+      "rom_sha256": "3088339d7a9f822c072f0377abc9872db931b7daa4a6de8498b252c61b7727f3",
+      "cover_name": "GRIT_CLAYMORE_CARATULA_OFICIAL.png",
+      "cover_url": "https://github.com/OnRail76/Grit-Claymore/releases/download/v1.14/GRIT_CLAYMORE_CARATULA_OFICIAL.png",
+      "cover_sha256": "d548c2b6e68882b599014518d3d7a679dcd4a8371dde5c62a19ee4fa6df0a428"
+    },
+    {
+      "id": "halcones_zx",
+      "title": "HALCONES ESTELARES",
+      "platform": "ZX SPECTRUM 48K",
+      "version": "v1.4",
+      "file": "juego.tap",
+      "rom_name": "HALCONES_ESTELARES_1_4.tap",
+      "rom_url": "https://github.com/OnRail76/Halcones-Estelares/releases/download/v1.4/HALCONES_ESTELARES_1_4.tap",
+      "rom_sha256": "7c595b9d7f61cba9145ce6a16e883ca0653750ac52a3cc2845066045967d1cad",
+      "cover_name": "HALCONES_ESTELARES_CARATULA_OFICIAL.png",
+      "cover_url": "https://github.com/OnRail76/Halcones-Estelares/releases/download/v1.4/HALCONES_ESTELARES_CARATULA_OFICIAL.png",
+      "cover_sha256": "106c27b26724e356ffd69c22fd19e5403d1935f9278f8096089379627f97a16a"
+    },
+    {
+      "id": "error_2026",
+      "title": "ERROR 2026",
+      "platform": "ZX SPECTRUM 48K",
+      "version": "v1.0",
+      "file": "juego.tap",
+      "rom_name": "ERROR_2026_V1_0_48K.tap",
+      "rom_url": "https://github.com/OnRail76/ERROR-2026/releases/download/v1.0/ERROR_2026_V1_0_48K.tap",
+      "rom_sha256": "a74fb8ff17c40945e8edb22d9849537d6db884059f9420c3068a03386fa5de37",
+      "cover_name": "ERROR_2026_CARATULA_OFICIAL_ULTRA_HD.png",
+      "cover_url": "https://github.com/OnRail76/ERROR-2026/releases/download/v1.0/ERROR_2026_CARATULA_OFICIAL_ULTRA_HD.png",
+      "cover_sha256": "2dfc74658537f0f0dd275ac980ddd7cc49c5df77836272a95ced5f48caf25b1a"
+    },
+    {
+      "id": "halcones_gb",
+      "title": "HALCONES ESTELARES GB",
+      "platform": "GAME BOY",
+      "version": "v0.18",
+      "file": "juego.gb",
+      "rom_name": "Halcones-Estelares-GB-0.18.gb",
+      "rom_url": "https://github.com/OnRail76/Halcones-Estelares-GB/releases/download/v0.18/Halcones-Estelares-GB-0.18.gb",
+      "rom_sha256": "a9cb44a5b985d15906857c51d6985e93173b65ff8e0f82253614fceb9a8ac393",
+      "cover_name": "Halcones_Estelares_GB_Caratula_Oficial.png",
+      "cover_url": "https://github.com/OnRail76/Halcones-Estelares-GB/releases/download/v0.18/Halcones_Estelares_GB_Caratula_Oficial.png",
+      "cover_sha256": "bdcd39cf34b4eaa6f874a7c5b7d498244ae35bc82fac89f74fe0126cd21866a9"
+    },
+    {
+      "id": "neptuno_ataca_zx",
+      "title": "NEPTUNO ATACA",
+      "platform": "ZX SPECTRUM 48K",
+      "version": "v1.1.4",
+      "file": "juego.tap",
+      "rom_name": "NEPTUNO_ATACA_V1.1.4.tap",
+      "rom_url": "https://github.com/OnRail76/Neptuno-Ataca-ZX/releases/download/v1.1.4/NEPTUNO_ATACA_V1.1.4.tap",
+      "rom_sha256": "12fdfefec06d27e59363140cb7a3d5ce9b14862ff4f6083f95145506124840f0",
+      "cover_name": "01_CARATULA_OFICIAL_SPECTRUM.png",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/Neptuno-Ataca-ZX/v1.1.4/ARTE/01_CARATULA_OFICIAL_SPECTRUM.png",
+      "cover_git_blob_sha": "a8ee75d1331bd7712c3972623b8b41982dd918e8",
+      "rom_fallback_urls": [
+        "https://raw.githubusercontent.com/OnRail76/Neptuno-Ataca-ZX/v1.1.4/NEPTUNO_ATACA_V1.1.4.tap"
+      ]
+    },
+    {
+      "id": "escoria_sideral",
+      "title": "ESCORIA SIDERAL",
+      "platform": "ZX SPECTRUM 48K",
+      "version": "v1.0.1",
+      "file": "juego.tap",
+      "rom_name": "ESCORIA_SIDERAL_V1.0.1.tap",
+      "rom_url": "https://github.com/OnRail76/Escoria-Sideral/releases/download/v1.0.1/ESCORIA_SIDERAL_V1.0.1.tap",
+      "rom_sha256": "df2d7b596060ee42a675de0b748e14e2aa2ce9d8be9a2308e7f538df1240766e",
+      "cover_name": "PORTADA_OFICIAL.png",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/Escoria-Sideral/v1.0.1/DOCUMENTACION/PORTADA_OFICIAL.png",
+      "cover_git_blob_sha": "e7c4b8c7a3918af3e3dbf91c1a4d3ad772817dee",
+      "rom_fallback_urls": [
+        "https://raw.githubusercontent.com/OnRail76/Escoria-Sideral/v1.0.1/JUEGO/ESCORIA_SIDERAL_V1.0.1.tap"
+      ]
+    },
+    {
+      "id": "tarraco",
+      "title": "TARRACO",
+      "platform": "ZX SPECTRUM 128K",
+      "version": "v1.0.1",
+      "file": "juego.tap",
+      "rom_name": "TARRACO_128_V101.tap",
+      "rom_url": "https://github.com/OnRail76/Tarraco/releases/download/v1.0.1/TARRACO_128_V101.tap",
+      "rom_sha256": "29a5610d191d0888e870406d2bd96b778684fb902d2b7373b6e4b1624c72a66b",
+      "rom_fallback_urls": [
+        "https://raw.githubusercontent.com/OnRail76/Tarraco/v1.0.1/proyecto/TARRACO_128_V101.tap"
+      ],
+      "cover_name": "TARRACO_CARATULA_OFICIAL_ZX128K_ULTRA_HD.png",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/Tarraco/v1.0.1/proyecto/arte_oficial/TARRACO_CARATULA_OFICIAL_ZX128K_ULTRA_HD.png",
+      "cover_git_blob_sha": "376f3239d841e4287573ddb5d6353e048dae4a81"
+    },
+    {
+      "id": "contacto_2010_sms",
+      "title": "CONTACTO 2010 MASTER SYSTEM",
+      "platform": "SEGA MASTER SYSTEM",
+      "version": "v1.0",
+      "file": "juego.sms",
+      "rom_name": "CONTACTO_2010_v1.0.sms",
+      "rom_url": "https://github.com/OnRail76/Contacto-2010-Master-System-Edition/releases/download/v1.0/CONTACTO_2010_v1.0.sms",
+      "rom_sha256": "ed41974b331e041fd99650e3194fb32a63b416e35b332d8b0a82528461ca27d9",
+      "rom_fallback_urls": [
+        "https://raw.githubusercontent.com/OnRail76/Contacto-2010-Master-System-Edition/v1.0/rom/contacto2010.sms"
+      ],
+      "cover_name": "CONTACTO_2010_MASTER_SYSTEM_CARATULA_HD.png",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/Contacto-2010-Master-System-Edition/v1.0/artwork/CONTACTO_2010_MASTER_SYSTEM_CARATULA_HD.png",
+      "cover_git_blob_sha": "94293e02cb7b88d74e3e23205fd06f8c604b20d8"
+    },
+    {
+      "id": "neptuno_ataca_sms",
+      "title": "NEPTUNO ATACA · MASTER SYSTEM",
+      "platform": "SEGA MASTER SYSTEM",
+      "version": "v1.0",
+      "file": "juego.sms",
+      "rom_name": "NEPTUNO_ATACA_SMS_V1.0.sms",
+      "rom_url": "https://github.com/OnRail76/OnRail76-Neptuno-Ataca-Master-System-Edition/releases/download/v1.0/NEPTUNO_ATACA_SMS_V1.0.sms",
+      "rom_sha256": "f0fa928a688ef0f55ba45c22663436eb4dc8887b0a68e0dc9e25e911188d01b9",
+      "rom_fallback_urls": [
+        "https://raw.githubusercontent.com/OnRail76/OnRail76-Neptuno-Ataca-Master-System-Edition/v1.0/NEPTUNO_ATACA_SMS_V1.0.sms"
+      ],
+      "cover_name": "caratula_oficial.png",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/OnRail76-Neptuno-Ataca-Master-System-Edition/v1.0/arte/caratula_oficial.png",
+      "cover_git_blob_sha": "ee111e11ae83388367b03ba13577f83d21d6529e"
+    },
+    {
+      "id": "red_abyss_leviathan",
+      "title": "RED ABYSS LEVIATHAN",
+      "platform": "ZX SPECTRUM 128K",
+      "version": "v1.0",
+      "file": "juego.tap",
+      "rom_name": "RED_ABYSS_LEVIATHAN_V1.0.tap",
+      "rom_url": "https://github.com/OnRail76/Red-Abyss-Leviathan/releases/download/v1.0/RED_ABYSS_LEVIATHAN_V1.0.tap",
+      "rom_sha256": "5c365f224d7dbaac5630784047f01f7f2fbea745064045042b9516a35b03c425",
+      "rom_fallback_urls": [
+        "https://raw.githubusercontent.com/OnRail76/Red-Abyss-Leviathan/v1.0/juego/RED_ABYSS_LEVIATHAN_V1.0.tap"
+      ],
+      "cover_name": "RED_ABYSS_LEVIATHAN_CARATULA.jpg",
+      "cover_url": "https://raw.githubusercontent.com/OnRail76/Red-Abyss-Leviathan/v1.0/arte/RED_ABYSS_LEVIATHAN_CARATULA.jpg",
+      "cover_git_blob_sha": "aac8c71d1de7a8f67e4c94a4fb1681ddf8ab79d7"
+    }
+  ]
+}

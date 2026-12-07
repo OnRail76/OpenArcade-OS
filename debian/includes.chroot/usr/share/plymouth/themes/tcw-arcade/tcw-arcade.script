@@ -1,0 +1,84 @@
+# Tony C. Ware Arcade OS - Plymouth script
+# The branded background is a single PNG without a painted progress value.
+# The bar reacts to the progress callbacks Plymouth reports during boot.
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+background = Image("splash.png");
+base_w = background.GetWidth();
+base_h = background.GetHeight();
+# Contain the 16:9 artwork without distorting or clipping the logos.
+scale_x = screen_w / base_w;
+scale_y = screen_h / base_h;
+scale = scale_x;
+if (scale_y < scale_x) { scale = scale_y; }
+art_w = base_w * scale;
+art_h = base_h * scale;
+art_x = (screen_w - art_w) / 2;
+art_y = (screen_h - art_h) / 2;
+background_scaled = background.Scale(art_w, art_h);
+background_sprite = Sprite(background_scaled);
+background_sprite.SetPosition(art_x, art_y, -10000);
+
+progress_original = Image("progress-fill.png");
+progress_sprite = Sprite();
+progress_sprite.SetPosition(art_x + 666 * scale, art_y + 954 * scale, 10);
+
+# Plymouth progress is only an estimate (not a measured percentage).
+# Reserve the last ~2% until systemd sends the final TCW handoff marker.
+# This prevents a misleading full bar midway through service startup.
+finished = 0;
+last_progress = 0;
+fun paint_progress(fraction) {
+    fraction = Math.Clamp(fraction, 0, 1);
+    width = Math.Int(588 * scale * fraction);
+    if (width < 1) {
+        progress_sprite.SetOpacity(0);
+    } else {
+        progress_sprite.SetOpacity(1);
+        progress_sprite.SetImage(progress_original.Scale(width, Math.Int(13 * scale + 0.5)));
+    }
+}
+fun on_progress(elapsed, fraction) {
+    if (finished == 1) { return; }
+    fraction = Math.Clamp(fraction, 0, 0.98);
+    if (fraction > last_progress) { last_progress = fraction; }
+    paint_progress(last_progress);
+}
+Plymouth.SetBootProgressFunction(on_progress);
+
+# Keep unlock prompts visible if the installed system is encrypted.
+notice_sprite = Sprite();
+notice_sprite.SetPosition(screen_w / 2, screen_h / 2, 10000);
+notice_sprite.SetOpacity(0);
+fun show_notice(words) {
+    notice_image = Image.Text(words, 1.0, 1.0, 1.0);
+    notice_sprite.SetImage(notice_image);
+    notice_sprite.SetPosition((screen_w - notice_image.GetWidth()) / 2,
+                              screen_h * 0.77, 10000);
+    notice_sprite.SetOpacity(1);
+}
+fun on_password(prompt, count) {
+    if (prompt == "") { prompt = "Contrasena: "; }
+    bullets = "";
+    for (i = 0; i < count; i++) { bullets = bullets + "*"; }
+    show_notice(prompt + " " + bullets);
+}
+fun on_question(prompt, entry) { show_notice(prompt + " " + entry); }
+fun on_normal() { notice_sprite.SetOpacity(0); }
+fun on_message(msg) {
+    # The marker is sent immediately before quitting Plymouth in retain mode.
+    if (msg == "TCW_BOOT_HANDOFF") {
+        finished = 1;
+        paint_progress(1.0);
+        return;
+    }
+    # Keep ordinary status and service warnings OFF the splash.
+    # They remain accessible in the journal, and ESC exposes diagnostics.
+}
+Plymouth.SetDisplayPasswordFunction(on_password);
+Plymouth.SetDisplayQuestionFunction(on_question);
+Plymouth.SetDisplayNormalFunction(on_normal);
+Plymouth.SetMessageFunction(on_message);

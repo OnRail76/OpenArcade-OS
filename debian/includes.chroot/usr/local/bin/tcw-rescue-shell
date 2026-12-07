@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Terminal F6: informacion del hardware y shell interactivo, sin red ni sudo.
+set -u
+/usr/local/bin/tcw-hardware-info
+printf '\n'
+exec /bin/bash --noprofile --norc -i

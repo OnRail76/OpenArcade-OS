@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Fastfetch solamente al invocar F6. Solo hardware, logotipo ASCII TCW.
+set -u
+config=/usr/local/share/tcw-arcade/fastfetch-hardware.jsonc
+if command -v fastfetch >/dev/null 2>&1; then
+  fastfetch --config "$config" || {
+    echo 'Fastfetch no pudo leer todos los sensores. Prueba: journalctl -b -f' >&2
+  }
+else
+  echo 'Fastfetch no está disponible en esta imagen; el shell de rescate sigue operativo.' >&2
+fi
