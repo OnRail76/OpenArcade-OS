@@ -1,0 +1,22 @@
+# Generados
+dist/
+trabajo-live/
+work/
+cache/
+tmp/
+__pycache__/
+*.pyc
+*.iso
+*.img
+*.qcow2
+*.sha256.tmp
+# Datos locales sensibles y descargas privadas
+private/
+privados/
+local_only/
+juegos_aportados_originales/
+*.token
+.env
+# Logs y cachés de build
+*.log
+.build/
