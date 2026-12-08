@@ -1,0 +1,261 @@
+{
+  "circo_dimensional": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/Circo-Dimensional/releases/download/v1.1/CIRCO_DIMENSIONAL_48K_v1.1.tap",
+    "sha256": "9105d9679319aae0f4de445142276c1bfe7c65df36993e6f86ad87ddfa03dac1",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/Circo-Dimensional/cb649c9376397de6b5a105cd80b3e07e402f96df/arte/Caratula_Circo_Dimensional_Tony_C_Ware.png",
+    "cover_sha256": null
+  },
+  "grit_claymore": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/Grit-Claymore/releases/download/v1.14/GRIT_CLAYMORE_V1.14_48K.tap",
+    "sha256": "3088339d7a9f822c072f0377abc9872db931b7daa4a6de8498b252c61b7727f3",
+    "cover_url": "https://github.com/OnRail76/Grit-Claymore/releases/download/v1.14/GRIT_CLAYMORE_CARATULA_OFICIAL.png",
+    "cover_sha256": "d548c2b6e68882b599014518d3d7a679dcd4a8371dde5c62a19ee4fa6df0a428"
+  },
+  "halcones_zx": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/Halcones-Estelares/releases/download/v1.4/HALCONES_ESTELARES_1_4.tap",
+    "sha256": "7c595b9d7f61cba9145ce6a16e883ca0653750ac52a3cc2845066045967d1cad",
+    "cover_url": "https://github.com/OnRail76/Halcones-Estelares/releases/download/v1.4/HALCONES_ESTELARES_CARATULA_OFICIAL.png",
+    "cover_sha256": "106c27b26724e356ffd69c22fd19e5403d1935f9278f8096089379627f97a16a"
+  },
+  "error_2026": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/ERROR-2026/releases/download/v1.0/ERROR_2026_V1_0_48K.tap",
+    "sha256": "a74fb8ff17c40945e8edb22d9849537d6db884059f9420c3068a03386fa5de37",
+    "cover_url": "https://github.com/OnRail76/ERROR-2026/releases/download/v1.0/ERROR_2026_CARATULA_OFICIAL_ULTRA_HD.png",
+    "cover_sha256": "2dfc74658537f0f0dd275ac980ddd7cc49c5df77836272a95ced5f48caf25b1a"
+  },
+  "halcones_gb": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/Halcones-Estelares-GB/releases/download/v0.18/Halcones-Estelares-GB-0.18.gb",
+    "sha256": "a9cb44a5b985d15906857c51d6985e93173b65ff8e0f82253614fceb9a8ac393",
+    "cover_url": "https://github.com/OnRail76/Halcones-Estelares-GB/releases/download/v0.18/Halcones_Estelares_GB_Caratula_Oficial.png",
+    "cover_sha256": "bdcd39cf34b4eaa6f874a7c5b7d498244ae35bc82fac89f74fe0126cd21866a9"
+  },
+  "neptuno_ataca_zx": {
+    "repo": "OnRail76/Neptuno-Ataca-ZX",
+    "release": "v1.1.4",
+    "asset": "NEPTUNO_ATACA_V1.1.4_PLUS3_FAST.dsk",
+    "sha256": "3d6e6eb3e7363ce716383c14e3f09f37c28c03cdc46dc1addd9af4a6a6f0131c",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/Neptuno-Ataca-ZX/v1.1.4/ARTE/01_CARATULA_OFICIAL_SPECTRUM.png",
+    "cover_sha256": null
+  },
+  "escoria_sideral": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/Escoria-Sideral/releases/download/v1.0.1/ESCORIA_SIDERAL_V1.0.1.tap",
+    "sha256": "df2d7b596060ee42a675de0b748e14e2aa2ce9d8be9a2308e7f538df1240766e",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/Escoria-Sideral/v1.0.1/DOCUMENTACION/PORTADA_OFICIAL.png",
+    "cover_sha256": null
+  },
+  "tarraco": {
+    "repo": "OnRail76/Tarraco",
+    "release": "v1.4",
+    "asset": "TARRACO_128_V140.tap",
+    "sha256": "",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/Tarraco/v1.0.1/proyecto/arte_oficial/TARRACO_CARATULA_OFICIAL_ZX128K_ULTRA_HD.png",
+    "cover_sha256": null
+  },
+  "contacto_2010_sms": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/Contacto-2010-Master-System-Edition/releases/download/v1.0/CONTACTO_2010_v1.0.sms",
+    "sha256": "ed41974b331e041fd99650e3194fb32a63b416e35b332d8b0a82528461ca27d9",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/Contacto-2010-Master-System-Edition/v1.0/artwork/CONTACTO_2010_MASTER_SYSTEM_CARATULA_HD.png",
+    "cover_sha256": null
+  },
+  "neptuno_ataca_sms": {
+    "repo": "",
+    "release": "",
+    "asset": "",
+    "url": "https://github.com/OnRail76/OnRail76-Neptuno-Ataca-Master-System-Edition/releases/download/v1.0/NEPTUNO_ATACA_SMS_V1.0.sms",
+    "sha256": "f0fa928a688ef0f55ba45c22663436eb4dc8887b0a68e0dc9e25e911188d01b9",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/OnRail76-Neptuno-Ataca-Master-System-Edition/v1.0/arte/caratula_oficial.png",
+    "cover_sha256": null
+  },
+  "red_abyss_leviathan": {
+    "repo": "OnRail76/Red-Abyss-Leviathan",
+    "release": "v1.0",
+    "asset": "RED_ABYSS_LEVIATHAN_V1.0_PLUS3_FAST.dsk",
+    "sha256": "",
+    "cover_url": "https://raw.githubusercontent.com/OnRail76/Red-Abyss-Leviathan/v1.0/arte/RED_ABYSS_LEVIATHAN_CARATULA.jpg",
+    "cover_sha256": null
+  },
+  "punks_dont_die": {
+    "repo": "OnRail76/Punks-Dont-Die",
+    "release": "v1.0",
+    "asset": "PUNKS_DONT_DIE_V1.0.tap",
+    "sha256": "4ca6c0be874a6d053fc5e33560e1572153712b32dbe9d1ed047f65edfc638458"
+  },
+  "circus_tony": {
+    "repo": "OnRail76/Circus-Tony-ZX",
+    "release": "v1.0.1",
+    "asset": "circus_tony.tap",
+    "sha256": "102f860fdc8d35af3dc751d746d270452bb8e413fbad102abce5d2624747f50b"
+  },
+  "vortice_cero": {
+    "repo": "OnRail76/Vortice-Cero",
+    "release": "V1.0",
+    "asset": "VORTICE_CERO.car",
+    "sha256": "1e9cde44f7307c37daa01356b2480fcc61799eaaf9c554877bc6ab171e6b6ca8"
+  },
+  "pastelito": {
+    "repo": "OnRail76/PASTELITO",
+    "release": "V1.0",
+    "asset": "PASTELITO.ROM",
+    "sha256": ""
+  },
+  "neptuno_hucard": {
+    "repo": "OnRail76/Neptuno-Ataca-HUCard-Edition",
+    "release": "v1.2.1",
+    "asset": "NEPTUNO_ATACA_PCE_V1.2.1.pce",
+    "sha256": "847b5d01825e6a73b5d0bdd1a7594d81ae1bac4a855a57e30a3d169df4a8adb8"
+  },
+  "zero_vortex": {
+    "repo": "OnRail76/Zero-Vortex",
+    "release": "V1.0.1",
+    "asset": "Zero_Vortex_V1.0.1_x86_64.AppImage",
+    "sha256": "64fb1bbbd6311b6976de0b4ccc79520601bc275ea9097e8ba44c2f327ec60c9a"
+  },
+  "contacto_2010": {
+    "repo": "OnRail76/Contacto-2010",
+    "release": "v1.3",
+    "asset": "Contacto_2010_V1.3-x86_64.AppImage",
+    "sha256": "",
+    "cover_url": "https://github.com/OnRail76/Contacto-2010/releases/download/v1.3/CONTACTO_2010_CARATULA_OFICIAL_4K.png",
+    "cover_sha256": "9311af409463db1649bd5d618df78b383d75d3d0b0e312ac2c4726abf8e8e86f"
+  },
+  "circo_dimensional_2": {
+    "repo": "OnRail76/Circo-Dimensional-2",
+    "release": "v1.1.1",
+    "asset": "Circo_Dimensional_2_v1.1.1_x86_64.AppImage",
+    "sha256": "be43d3c567bfe304306d04f6ecc43ebc598c12334642a673c75aecbd05b56e23"
+  },
+  "port_bionic_police": {
+    "repo": "OnRail76/Bionic-Police-Enhanced",
+    "release": "v1.1",
+    "asset": "BionicPoliceEnhanced-V1.1-Linux-x86_64.AppImage",
+    "sha256": "e90da5e23b97e556adbfbe6116ee9cef85a1bb2aa8ad50568e4f53a65766a00e"
+  },
+  "port_krlp": {
+    "repo": "OnRail76/KRLP-ArcadeOS",
+    "release": "v1.0",
+    "asset": "KRLP-V1.0-linux-x86_64.AppImage",
+    "sha256": "d2ee88649e62af1ae399eb2acdbd78e91ca5dedf9103300a13b264a65f2b3b5f"
+  },
+  "port_super_freddy": {
+    "repo": "OnRail76/Super-Freddy-Hardest-Overdrive",
+    "release": "v1.2.5",
+    "asset": "SUPER_FREDDY_HARDEST_V1.2.5_x86_64.AppImage",
+    "sha256": "dc6e10c98092dfa164dffef1a5d1eb8664bd259cda9cd3286d7fa49cb089c1e9"
+  },
+  "openlf2": {
+    "repo": "OpenLF2/OpenLF2",
+    "release": "v1.2.0",
+    "asset": "OpenLF2-x86_64.AppImage",
+    "sha256": "2088f1505517a885a5d6308daa73cb0f4036d6c9179c87da377f54d944f6b308",
+    "data": {
+      "url": "https://web.archive.org/web/20260921121026id_/https://lf2.net/LF2_v2.0a.exe",
+      "sha256": "540c485547e234b0d09595f54d067aafd7176092c308aca61868f3cbc03030e1"
+    }
+  },
+  "strigoi": {
+    "repo": "OnRail76/La-Noche-De-Los-Strigoi",
+    "release": "V1.2",
+    "asset": "Strigoi_130XE.xex",
+    "sha256": ""
+  },
+  "sdi86": {
+    "repo": "OnRail76/SDI-86-Protocolo-Final",
+    "release": "v1.0",
+    "asset": "SDI_130XE.xex",
+    "sha256": ""
+  },
+  "vortice_5": {
+    "repo": "OnRail76/Vortice-5",
+    "release": "v1.0",
+    "asset": "vortice5.xex",
+    "sha256": ""
+  },
+  "vortice_6": {
+    "repo": "OnRail76/Vortice-6",
+    "release": "v1.0",
+    "asset": "vortice6.car",
+    "sha256": ""
+  },
+  "zak_attack": {
+    "repo": "OnRail76/ZAK-ATTACK",
+    "release": "v1.0",
+    "asset": "zakattack.xex",
+    "sha256": ""
+  },
+  "willow_sms": {
+    "repo": "OnRail76/Willows-Flatulent-Adventure",
+    "release": "",
+    "asset": "Willows_Flatulent_Adventure.sms",
+    "sha256": ""
+  },
+  "open_taisei": {
+    "repo": "taisei-project/taisei",
+    "release": "v1.4.6",
+    "asset": "Taisei-1.4.6-linux-x86_64.tar.xz",
+    "sha256": "a7a2e42e93f904d8d609c3dd1cbe0903ca0d1d6d485d8bd735f8e430d0a341c6"
+  },
+  "open_opentyrian": {
+    "repo": "opentyrian/opentyrian",
+    "release": "v2.1.20260913",
+    "asset": "opentyrian-v2.1.20260913-linux-x86_64.tar.gz",
+    "sha256": "77dc7ba68540e1333aa243af122e2745ce54196fdba19a9141ed37ea17eab9e3"
+  },
+  "open_openomf": {
+    "repo": "omf2097/openomf",
+    "release": "0.8.6",
+    "asset": "OpenOMF-0.8.6-x86_64.AppImage",
+    "sha256": "1b57f564b2823dad0c5bdcb6c09dd5e57d286c8afa9ba99a351bf0b3939f56df"
+  },
+  "open_nzp": {
+    "repo": "nzp-team/nzportable",
+    "release": "nightly",
+    "asset": "nzportable-linux64.zip",
+    "sha256": ""
+  },
+  "open_supertux": {
+    "ubuntu_package": "supertux"
+  },
+  "open_frozen_bubble": {
+    "ubuntu_package": "frozen-bubble"
+  },
+  "open_powermanga": {
+    "ubuntu_package": "powermanga"
+  },
+  "open_freedoom_1": {
+    "freedoom": "phase1"
+  },
+  "open_freedoom_2": {
+    "freedoom": "phase2"
+  },
+  "open_librequake": {
+    "url": "https://github.com/lavenderdotpet/LibreQuake/releases/download/v0.09-beta/full.zip",
+    "sha256": "623e463b35811216244f9ba15e0c45abc1765288650b5e3d36a899b35e4bcf3d"
+  },
+  "open_tcrisis4": {
+    "build_from_source": {
+      "repo": "https://github.com/OnRail76/T-Crisis-4",
+      "commit": ""
+    }
+  }
+}

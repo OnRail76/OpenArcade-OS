@@ -1,0 +1,8 @@
+// Solo sesión local ACTIVA. Nada de apagar desde usuarios remotos.
+polkit.addRule(function(action, subject) {
+  if (subject.local && subject.active &&
+      (action.id === "org.freedesktop.login1.power-off" ||
+       action.id === "org.freedesktop.login1.power-off-multiple-sessions")) {
+    return polkit.Result.YES;
+  }
+});

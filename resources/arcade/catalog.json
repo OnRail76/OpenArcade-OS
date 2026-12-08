@@ -1,0 +1,432 @@
+[
+  {
+    "id": "contacto_2010",
+    "title": "CONTACTO 2010",
+    "platform": "LINUX NATIVO · GRITNOVA ENGINE",
+    "description": "GRIT NOVA ENGINE · v1.3 · Pantalla completa",
+    "cover": "covers/contacto_2010.png",
+    "section": "coleccion",
+    "kind": "native"
+  },
+  {
+    "id": "circo_dimensional_2",
+    "title": "CIRCO DIMENSIONAL 2",
+    "platform": "LINUX NATIVO · PYGAME",
+    "description": "25 fases · v1.1.1 DOM + OLI · Cooperativo local 1–2 jugadores · Pantalla completa",
+    "cover": "covers/circo_dimensional_2.png",
+    "section": "coleccion",
+    "kind": "native"
+  },
+  {
+    "id": "circo_dimensional",
+    "title": "CIRCO DIMENSIONAL",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "Tony C. Ware · v1.1 · RetroArch fullscreen",
+    "cover": "covers/circo_dimensional.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "grit_claymore",
+    "title": "GRIT CLAYMORE",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "Tony C. Ware · v1.14 · RetroArch fullscreen",
+    "cover": "covers/grit_claymore.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "halcones_zx",
+    "title": "HALCONES ESTELARES",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "Tony C. Ware · v1.4 · RetroArch fullscreen",
+    "cover": "covers/halcones_zx.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "error_2026",
+    "title": "ERROR 2026",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "Tony C. Ware · v1.0 · RetroArch fullscreen",
+    "cover": "covers/error_2026.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "halcones_gb",
+    "title": "HALCONES ESTELARES GB",
+    "platform": "GAME BOY",
+    "description": "Tony C. Ware · v0.18 · RetroArch fullscreen",
+    "cover": "covers/halcones_gb.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "strigoi",
+    "title": "LA NOCHE DE LOS STRIGOI",
+    "platform": "ATARI 130XE · 8 BITS",
+    "description": "Tony C. Ware · 130XE 128K · RetroArch fullscreen",
+    "cover": "covers/strigoi.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "sdi86",
+    "title": "SDI'86: PROTOCOLO FINAL",
+    "platform": "ATARI 130XE · 8 BITS",
+    "description": "Tony C. Ware · 130XE 128K · RetroArch fullscreen",
+    "cover": "covers/sdi86.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "vortice_5",
+    "title": "VÓRTICE 5: CORAZÓN DE ACERO",
+    "platform": "ATARI 130XE · 8 BITS",
+    "description": "Tony C. Ware · 130XE 128K · RetroArch fullscreen",
+    "cover": "covers/vortice_5.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "vortice_6",
+    "title": "VÓRTICE 6: CORAZÓN DEL VACÍO",
+    "platform": "ATARI 130XE · 8 BITS",
+    "description": "Tony C. Ware · 130XE 128K · RetroArch fullscreen",
+    "cover": "covers/vortice_6.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "zak_attack",
+    "title": "ZAK ATTACK",
+    "platform": "ATARI 130XE · 8 BITS",
+    "description": "Tony C. Ware · 130XE 128K · RetroArch fullscreen",
+    "cover": "covers/zak_attack.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "willow_sms",
+    "title": "WILLOW'S FLATULENT ADVENTURE",
+    "platform": "SEGA MASTER SYSTEM",
+    "description": "Tony C. Ware · Master System · RetroArch fullscreen",
+    "cover": "covers/willow_sms.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "neptuno_ataca_zx",
+    "title": "NEPTUNO ATACA",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "Tony C. Ware · v1.1 · Multicarga · RetroArch fullscreen · DSK +3 FAST",
+    "cover": "covers/neptuno_ataca_zx.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "escoria_sideral",
+    "title": "ESCORIA SIDERAL",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "Tony C. Ware · v1.0 · Multicarga · RetroArch fullscreen",
+    "cover": "covers/escoria_sideral.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "tarraco",
+    "title": "TARRACO",
+    "platform": "ZX SPECTRUM 128K",
+    "description": "Tony C. Ware · v1.0 · SOL INVICTUS · ZX 128K exclusivo",
+    "cover": "covers/tarraco.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "contacto_2010_sms",
+    "title": "CONTACTO 2010 · MASTER SYSTEM",
+    "platform": "SEGA MASTER SYSTEM",
+    "description": "Tony C. Ware · v1.0 · Edición Master System",
+    "cover": "covers/contacto_2010_sms.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
+    "id": "neptuno_ataca_sms",
+    "section": "coleccion",
+    "title": "NEPTUNO ATACA · MASTER SYSTEM",
+    "platform": "SEGA MASTER SYSTEM",
+    "description": "Edición oficial v1.0",
+    "cover": "covers/neptuno_ataca_sms.png",
+    "kind": "retro"
+  },
+  {
+    "id": "red_abyss_leviathan",
+    "section": "coleccion",
+    "title": "RED ABYSS LEVIATHAN",
+    "platform": "ZX SPECTRUM 128K",
+    "description": "Edición oficial v1.0 · DSK +3 FAST",
+    "cover": "covers/red_abyss_leviathan.png",
+    "kind": "retro"
+  },
+  {
+    "id": "open_taisei",
+    "section": "open_arcade",
+    "title": "TAISEI PROJECT",
+    "platform": "SHOOT EM UP · LINUX",
+    "description": "Release oficial Taisei 1.4.6 · datos incluidos",
+    "cover": "covers/open_taisei.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "taisei"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_opentyrian",
+    "section": "open_arcade",
+    "title": "OPENTYRIAN",
+    "platform": "SHOOT EM UP · LINUX",
+    "description": "Release oficial OpenTyrian 2.1.20260913 · freeware incluido",
+    "cover": "covers/open_opentyrian.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "opentyrian"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_openomf",
+    "section": "open_arcade",
+    "title": "OPENOMF: ONE MUST FALL 2097",
+    "platform": "LUCHA · LINUX",
+    "description": "Release oficial OpenOMF 0.8.6 · robots de combate",
+    "cover": "covers/open_openomf.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "openomf"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_supertux",
+    "section": "open_arcade",
+    "title": "SUPERTUX",
+    "platform": "PLATAFORMAS · LINUX",
+    "description": "SuperTux Debian 13 · Campaña 2D completa",
+    "cover": "covers/open_supertux.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "supertux"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_freedoom_1",
+    "section": "open_arcade",
+    "title": "FREEDOOM — EPISODE 1",
+    "platform": "FPS CLÁSICO · LINUX",
+    "description": "Freedoom 0.14 nightly · Phase 1 · Woof! 15.2 · solo campaña",
+    "cover": "covers/open_freedoom_1.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "freedoom1"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_freedoom_2",
+    "section": "open_arcade",
+    "title": "FREEDOOM — EPISODE 2",
+    "platform": "FPS CLÁSICO · LINUX",
+    "description": "Freedoom 0.14 nightly · Phase 2 · Woof! 15.2 · solo campaña",
+    "cover": "covers/open_freedoom_2.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "freedoom2"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_frozen_bubble",
+    "section": "open_arcade",
+    "title": "FROZEN BUBBLE",
+    "platform": "PUZLES · LINUX",
+    "description": "Frozen Bubble 2.212 · Debian 13 · 1-2 jugadores",
+    "cover": "covers/open_frozen_bubble.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "frozen_bubble"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_librequake",
+    "section": "open_arcade",
+    "title": "LIBREQUAKE",
+    "platform": "FPS CLÁSICO · LINUX",
+    "description": "LibreQuake 0.09-beta · QuakeSpasm Debian 13 · libre",
+    "cover": "covers/open_librequake.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "librequake"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_nzp",
+    "section": "open_arcade",
+    "title": "NAZI ZOMBIES: PORTABLE",
+    "platform": "SUPERVIVENCIA FPS · LINUX",
+    "description": "NZ:P 2.0 nightly oficial verificada · campaña offline",
+    "cover": "covers/open_nzp.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "nzp"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_powermanga",
+    "section": "open_arcade",
+    "title": "POWERMANGA",
+    "platform": "MATAMARCIANOS · LINUX",
+    "description": "Powermanga 0.93.1 · Debian 13 · juego completo · joystick y fullscreen",
+    "cover": "covers/open_powermanga.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "powermanga"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "open_tcrisis4",
+    "section": "open_arcade",
+    "title": "T-CRISIS 4 110% A.I. TURBO REMIX",
+    "platform": "PUZZLE ARCADE · LINUX",
+    "description": "T-Crisis 4 v4.3.1 · MIT · SDL2 · hasta 4 mandos · offline",
+    "cover": "covers/open_tcrisis4.png",
+    "probe_command": [
+      "{arcade_root}/open_arcade/lanzar.sh",
+      "--check",
+      "tcrisis4"
+    ],
+    "kind": "open"
+  },
+  {
+    "id": "port_bionic_police",
+    "section": "open_ports",
+    "title": "BIONIC POLICE ENHANCED",
+    "platform": "OPEN PORTS · LINUX NATIVO",
+    "description": "V1.1 · AppImage oficial privado · sin red al jugar",
+    "cover": "covers/port_bionic_police.png",
+    "probe_command": [
+      "{arcade_root}/open_ports/lanzar.sh",
+      "--check",
+      "bionic_police"
+    ],
+    "kind": "native"
+  },
+  {
+    "id": "port_krlp",
+    "section": "open_ports",
+    "title": "KE RULEN LOS PETAS",
+    "platform": "OPEN PORTS · LINUX NATIVO",
+    "description": "V1.0 FINAL · AppImage oficial privado · sin red al jugar",
+    "cover": "covers/port_krlp.png",
+    "probe_command": [
+      "{arcade_root}/open_ports/lanzar.sh",
+      "--check",
+      "krlp"
+    ],
+    "kind": "native"
+  },
+  {
+    "id": "port_super_freddy",
+    "section": "open_ports",
+    "title": "SUPER FREDDY HARDEST OVERDRIVE",
+    "platform": "OPEN PORTS · LINUX NATIVO",
+    "description": "V1.2.5 · AppImage oficial privado · sin red al jugar",
+    "cover": "covers/port_super_freddy.png",
+    "probe_command": [
+      "{arcade_root}/open_ports/lanzar.sh",
+      "--check",
+      "super_freddy"
+    ],
+    "kind": "native"
+  },
+  {
+    "id": "punks_dont_die",
+    "section": "coleccion",
+    "title": "PUNKS DON’T DIE",
+    "platform": "ZX SPECTRUM 128K",
+    "description": "V1.0 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/punks_dont_die.png",
+    "kind": "retro"
+  },
+  {
+    "id": "circus_tony",
+    "section": "coleccion",
+    "title": "CIRCUS TONY",
+    "platform": "ZX SPECTRUM 48K",
+    "description": "V1.0.1 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/circus_tony.png",
+    "kind": "retro"
+  },
+  {
+    "id": "vortice_cero",
+    "section": "coleccion",
+    "title": "VÓRTICE CERO: CORAZÓN DE HIERRO",
+    "platform": "ATARI 8-BIT",
+    "description": "V1.0 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/vortice_cero.png",
+    "kind": "retro"
+  },
+  {
+    "id": "pastelito",
+    "section": "coleccion",
+    "title": "PASTELITO: EL DULCE TRAGÓN",
+    "platform": "MSX1",
+    "description": "V1.0 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/pastelito.png",
+    "kind": "retro"
+  },
+  {
+    "id": "neptuno_hucard",
+    "section": "coleccion",
+    "title": "NEPTUNO ATACA · HUCARD",
+    "platform": "PC ENGINE · MEDNAFEN",
+    "description": "V1.2.1 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/neptuno_hucard.png",
+    "kind": "retro"
+  },
+  {
+    "id": "zero_vortex",
+    "section": "coleccion",
+    "title": "ZERO VORTEX",
+    "platform": "LINUX NATIVO · PYGAME",
+    "description": "V1.0.1 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/zero_vortex.png",
+    "kind": "native"
+  },
+  {
+    "id": "openlf2",
+    "section": "open_arcade",
+    "title": "OPENLF2",
+    "platform": "OPEN ARCADE · LINUX NATIVO",
+    "description": "V1.2.0 · Nuevo en Arcade OS 0.1.16.22",
+    "cover": "covers/open_openlf2.png",
+    "kind": "native"
+  }
+]

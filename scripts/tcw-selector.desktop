@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open Arcade OS
+Comment=Selector Open Arcade OS en Xubuntu Live
+Exec=/usr/local/bin/tcw-selector
+TryExec=/usr/bin/python3
+OnlyShowIn=XFCE;
+Terminal=false
+X-GNOME-Autostart-enabled=true

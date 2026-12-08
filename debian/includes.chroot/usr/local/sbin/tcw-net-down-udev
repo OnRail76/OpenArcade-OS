@@ -1,3 +1,0 @@
-#!/bin/sh
-[ "$#" -eq 1 ] || exit 0
-/sbin/ip link set dev "$1" down 2>/dev/null || true

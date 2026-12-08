@@ -1,2 +1,0 @@
-# Sin gestor de red instalado. En interfaces nuevas, ordenar estado down.
-SUBSYSTEM=="net", KERNEL!="lo", RUN+="/usr/local/sbin/tcw-net-down-udev %k"
