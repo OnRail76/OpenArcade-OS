@@ -5,7 +5,7 @@ sys.path.insert(0,str(ROOT/'resources/arcade'))
 from launch import command
 DATA=json.loads((ROOT/'resources/arcade/catalog.json').read_text())
 class LaunchTests(unittest.TestCase):
- def test_forty(self):self.assertEqual(len(DATA),40)
+ def test_forty(self):self.assertEqual(len(DATA),43)
  def test_all_commands(self):
   for g in DATA:
    cmd,cwd=command(g)

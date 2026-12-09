@@ -20,13 +20,14 @@ END
 }
 case "${1:-}" in -h|--help)usage;exit 0;; ''|--auditar|--recursos) ;;*)usage >&2;exit 2;;esac
 [[ $(uname -m) == x86_64 ]] || { echo 'Solo x86_64';exit 2; }
-for x in bash python3 podman gh git curl sha256sum; do command -v "$x" >/dev/null || { echo "Falta herramienta de Bazzite: $x";exit 2; }; done
+for x in bash python3; do command -v "$x" >/dev/null || { echo "Falta herramienta de Bazzite: $x";exit 2; }; done
 ETAPA=sintaxis
-bash -n "$ROOT/scripts/remasterizar_en_ubuntu.sh" "$ROOT/CREAR_ISO_XUBUNTU_BAZZITE.sh"
+while IFS= read -r -d '' f; do bash -n "$f"; done < <(find "$ROOT/scripts" -name '*.sh' -print0)
 python3 -m compileall -q "$ROOT/scripts" "$ROOT/resources/arcade"
 python3 -m unittest discover -s "$ROOT/tests" -p "test_*.py" -q
 python3 "$ROOT/scripts/auditar_constructor.py" --estructura
-if [[ ${1:-} == --auditar ]];then python3 "$ROOT/scripts/auditar_constructor.py" --recursos; exit;fi
+if [[ ${1:-} == --auditar ]];then exit 0;fi
+for x in podman gh git curl sha256sum; do command -v "$x" >/dev/null || { echo "Falta herramienta: $x";exit 2; }; done
 ETAPA=descargas
 python3 "$ROOT/scripts/obtener_recursos.py"
 ETAPA=auditoria_recursos
@@ -49,4 +50,4 @@ ISO="$ROOT/dist/OPEN_ARCADE_OS_XUBUNTU_26_04_1_x86_64.iso"
 [[ -s $ISO && -s $ISO.sha256 ]] || { echo 'ISO o suma ausentes';exit 1; }
 (cd "$ROOT/dist" && sha256sum -c "$(basename "$ISO").sha256")
 echo "[TCW] ISO CREADA $ISO"
-echo '[TCW] IMPORTANTE: creación y checksum NO son validación de arranque ni 40/40 en hardware.'
+echo '[TCW] IMPORTANTE: creación y checksum NO son validación de arranque ni 43/43 en hardware.'

@@ -15,13 +15,13 @@ def read_elf(path):
   b=path.read_bytes()[:20]
   return len(b)>=20 and b[:4]==b'\x7fELF' and b[4]==2 and b[18:20]==b'\x3e\x00'
  except OSError:return False
-check(len(G)==40,'Catálogo: se esperan 40 juegos')
-check(len(set(x['id'] for x in G))==40,'Hay IDs duplicados')
+check(len(G)==43,'Catálogo: se esperan 43 juegos')
+check(len(set(x['id'] for x in G))==43,'Hay IDs duplicados')
 check({x['id'] for x in G}==set(S),'Fuentes y catálogo no coinciden')
-check(collections.Counter(x['section'] for x in G)=={'coleccion':25,'open_arcade':12,'open_ports':3},'Distribución 25/12/3 incorrecta')
+check(collections.Counter(x['section'] for x in G)=={'coleccion':26,'open_arcade':12,'open_ports':5},'Distribución 26/12/5 incorrecta')
 for n in ('selector.py','launch.py','auditoria_runtime.py'):
  check((A/n).is_file(),'Falta '+n)
-for n in ('industrial_steel','classic_arcade','zx_heritage'):
+for n in ('open_arcade_os','industrial_steel','classic_arcade','zx_heritage'):
  f=A/'themes'/(n+'.png')
  try:
   z=f.read_bytes();check(z[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',z[16:24])==(1920,1080),n+': falta PNG 1920x1080')
@@ -36,7 +36,7 @@ for n in ('Arcade Dreams','Past Times','Solitary Chord','Sunset Melody','Wistful
  except (OSError,ValueError,struct.error):check(False,n+': VU ausente')
 if a.recursos:
  sys.path.insert(0,str(R/'scripts'))
- from obtener_recursos import dest_for,CORE_NAMES
+ from obtener_recursos import dest_for,CORE_NAMES,sha
  for g in G:
   id=g['id'];rule=S[id]
   cover=A/g['cover']
@@ -55,6 +55,7 @@ if a.recursos:
    check(read_elf(A/'open_arcade/openomf/openomf.AppImage'),id+': AppImage ausente o ELF inválido');continue
   f=dest_for(g)
   check(f.is_file() and f.stat().st_size>100,id+': faltan datos '+str(f))
+  if f.is_file() and rule.get('sha256'):check(sha(f)==rule['sha256'],id+': SHA-256 incorrecto')
   if f.suffix=='.AppImage':check(read_elf(f),id+': AppImage no es ELF x86_64')
   if id=='openlf2':
    check((f.parent/'LF2_v2.0a.exe').is_file(),id+': instalador de datos original ausente')
@@ -63,7 +64,7 @@ if a.recursos:
  check((A/'retroarch/system/Machines').is_dir() and (A/'retroarch/system/Databases').is_dir(),'blueMSX: Machine/Databases ausentes')
  check((A/'open_arcade/tcrisis4/source/makefile').is_file(),'T-Crisis 4: falta makefile de fuentes')
  # Esta prueba solo comprueba descargas/formatos, no bibliotecas ni apertura de juegos.
- warn.append('La ejecución de los 40 juegos requiere validación posterior dentro de Xubuntu Live')
+ warn.append('La ejecución de los 43 juegos requiere validación posterior dentro de Xubuntu Live')
 report=R/'dist'/'AUDITORIA_ESTÁTICA.txt'
 report.parent.mkdir(parents=True,exist_ok=True)
 report.write_text('\n'.join(['ERRORES:']+errs+['AVISOS:']+warn)+'\n')

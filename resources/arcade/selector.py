@@ -13,9 +13,9 @@ HOME=Path.home()/'.config/tcw-arcade-os';HOME.mkdir(parents=True,exist_ok=True)
 CFG=HOME/'settings.json'
 try:SET=json.loads(CFG.read_text())
 except (OSError,ValueError):SET={}
-THEMES=['industrial_steel','classic_arcade','zx_heritage']
-TITLES=['INDUSTRIAL STEEL','CLASSIC ARCADE','ZX HERITAGE']
-COLORS=[((214,56,58),(14,20,27),(34,42,52)),((255,66,156),(15,12,25),(41,26,54)),((230,70,64),(9,10,14),(30,33,40))]
+THEMES=['open_arcade_os','industrial_steel','classic_arcade','zx_heritage']
+TITLES=['OPEN ARCADE OS','INDUSTRIAL STEEL','CLASSIC ARCADE','ZX HERITAGE']
+COLORS=[((0,213,229),(8,11,16),(22,28,36)),((214,56,58),(14,20,27),(34,42,52)),((255,66,156),(15,12,25),(41,26,54)),((230,70,64),(9,10,14),(30,33,40))]
 TRACKS=sorted((BASE/'audio').glob('*.ogg'))
 SEC=['coleccion','open_arcade','open_ports']
 SECNAME=['COLECCIÓN','OPEN ARCADE','OPEN PORTS']
@@ -102,7 +102,7 @@ def update_music(force=False):
 
 def set_theme(v):
  global THEME
- THEME=(THEME+v)%3;save()
+ THEME=(THEME+v)%len(THEMES);save()
 
 def game_command(g):
  return game_launch(g)[0]
@@ -218,7 +218,8 @@ def draw_cassette_deck(accent,pan):
  for row,level in enumerate((l,r)):
   active=min(20,int(level*20/255))
   for i in range(20):
-   if i>=active:c=(49,56,60)
+   if THEME==0:c=(34,44,51) if i>=active else ((229,0,126) if i>=17 else (0,213,229))
+   elif i>=active:c=(49,56,60)
    elif i>=17:c=(220,76,58)
    elif i>=13:c=(228,185,69)
    else:c=(89,207,122)
@@ -237,13 +238,13 @@ def render():
   text('AJUSTES  /  APARIENCIA',285,218,48)
   for i,name in enumerate(TITLES):
    selected=i==THEME
-   rr((290,310+i*122,1320,100),((58,60,67) if selected else (29,31,37)),12,accent if selected else (70,70,78),3 if selected else 1)
-   text(name,340,330+i*122,37,accent if selected else (230,232,238))
+   rr((290,300+i*100,1320,82),((58,60,67) if selected else (29,31,37)),12,accent if selected else (70,70,78),3 if selected else 1)
+   text(name,340,319+i*100,37,accent if selected else (230,232,238))
   text('← →  TEMA  |  +/- VOLUMEN  |  M MÚSICA  |  ESC VOLVER',315,736,23)
  else:
   for i,n in enumerate(SECNAME):
    active=i==SECTION;rr((144+i*348,145,320,58),accent if active else pan,9,accent if active else (75,77,85))
-   text(n,304+i*348,159,26,(255,255,255) if active else (200,205,216),'center')
+   text(n,304+i*348,159,26,((8,11,16) if THEME==0 else (255,255,255)) if active else (200,205,216),'center')
   rr((1215,145,495,58),pan,9,(75,77,85));text('F2 AJUSTES    |    F12 APAGAR',1240,160,20)
   g=chosen()
   if g:
@@ -267,6 +268,12 @@ def render():
    for k in range(min(7,len(items()))):
     p=items()[(j+k)%len(items())];x=340+k*185
     thumb=cover(p,112,148);canvas.blit(thumb,(x,859))
+ # OAOS: reserve the emblem header and footer; fit the entire UI including deck.
+ if THEME==0:
+  content=canvas.subsurface((0,60,1920,950)).copy()
+  canvas.fill(bg)
+  fit_w=round(SW*825/950)
+  canvas.blit(pygame.transform.smoothscale(content,(fit_w,825)),((SW-fit_w)//2,148))
  bezel=THEMES[THEME]
  if bezel not in BEZELS:
   try:BEZELS[bezel]=pygame.transform.smoothscale(pygame.image.load(str(BASE/'themes'/(bezel+'.png'))).convert_alpha(),(SW,SH))

@@ -53,7 +53,7 @@ def download(url,path,expected='',headers=None):
  LOCKDATA[str(path.relative_to(ROOT))]={'sha256':actual,'url':url,'bytes':path.stat().st_size}
  return path
 
-def release_asset(rule):
+def release_asset(rule, require_digest=False):
  repo,tag,name=rule['repo'],rule.get('release'),rule['asset']
  if not tag:
   d=api(f'repos/{repo}/releases/latest')
@@ -61,17 +61,20 @@ def release_asset(rule):
  else:d=api(f'repos/{repo}/releases/tags/{tag}')
  matches=[x for x in d['assets'] if x['name']==name]
  if len(matches)!=1:raise RuntimeError(f'Asset {repo}/{tag}/{name} ausente; no sustituir por otro')
- a=matches[0]; expected=rule.get('sha256') or (a.get('digest','').removeprefix('sha256:') if a.get('digest','').startswith('sha256:') else '')
+ a=matches[0]; expected=rule.get('sha256') or ((a.get('digest') or '').removeprefix('sha256:') if (a.get('digest') or '').startswith('sha256:') else '')
+ if require_digest and not expected:raise RuntimeError('Release sin SHA-256: '+repo+'/'+name)
  path=CACHE/'releases'/repo.replace('/','_')/tag/name
  if path.is_file():
-  if expected and sha(path)!=expected:raise RuntimeError('Caché alterada: '+str(path))
-  return path
+  if expected and sha(path)!=expected:
+   path.rename(path.with_name(path.name+'.rechazada-'+sha(path)[:12]))
+  else:return path
  path.parent.mkdir(parents=True,exist_ok=True)
  # gh release download usa API autenticada para privados, y no pasa el token a Xubuntu/Podman.
  cmd('gh','release','download',tag,'--repo',repo,'--pattern',name,'--dir',str(path.parent),'--clobber')
  if not path.is_file() or path.stat().st_size<1000:raise RuntimeError('Descarga incompleta: '+name)
  actual=sha(path)
- if expected and actual!=expected:raise RuntimeError(f'Digest inesperado {repo}/{name}: {actual}')
+ if expected and actual!=expected:
+  path.rename(path.with_name(path.name+'.rechazada-'+actual[:12]));raise RuntimeError(f'Digest inesperado {repo}/{name}: {actual}')
  LOCKDATA[str(path.relative_to(ROOT))]={'sha256':actual,'tag':tag,'repo':repo,'asset':name,'id':a['id']}
  return path
 
@@ -111,13 +114,59 @@ def safe_unpack(src,dst):
      with f,target.open('wb') as out:shutil.copyfileobj(f,out)
  else:raise RuntimeError('No es ZIP ni TAR: '+str(src))
 
+def git_blob(repo, blob, target, expected=''):
+ # GitHub blob API permits private assets without passing credentials downstream.
+ def valid(p):
+  if not p.is_file():return False
+  body=p.read_bytes()
+  return hashlib.sha1(f'blob {len(body)}\0'.encode()+body).hexdigest()==blob and (not expected or hashlib.sha256(body).hexdigest()==expected)
+ if valid(target):return
+ d=api(f'repos/{repo}/git/blobs/{blob}')
+ if d.get('encoding')!='base64':raise RuntimeError('Blob sin base64: '+blob)
+ body=base64.b64decode(d['content']);target.parent.mkdir(parents=True,exist_ok=True)
+ tmp=target.with_name(target.name+'.parcial');tmp.write_bytes(body)
+ if not valid(tmp):tmp.unlink();raise RuntimeError('Blob no coincide: '+blob)
+ tmp.replace(target)
+ LOCKDATA[str(target.relative_to(ROOT))]={'sha256':sha(target),'repo':repo,'blob':blob}
+
+def quarantine(path):
+ dest=ROOT/'cache/rechazados'/path.relative_to(ASSETS)
+ dest=dest.with_name(dest.name+'.'+sha(path)[:16]);dest.parent.mkdir(parents=True,exist_ok=True)
+ if dest.exists():path.unlink()
+ else:path.replace(dest)
+ LOG.append('Copia anterior apartada: '+str(dest))
+
+def game_over_asset(rule):
+ # R1.13: con SHA oficial fijado, no se permite compilación alternativa.
+ if rule.get('sha256'):
+  return release_asset(rule, require_digest=True)
+ # Compatibilidad histórica con manifiestos sin release.
+ releases=api(f'repos/{rule["repo"]}/releases?per_page=100')
+ if any(x.get('tag_name')==rule['release'] and not x.get('draft') for x in releases):
+  return release_asset(rule, require_digest=True)
+ # Sin release: construir la revisión aprobada, sin publicar nada en GitHub.
+ commit=rule['source_commit'];out=CACHE/'game-over-build'/commit/rule['asset']
+ receipt=out.with_suffix('.sha256')
+ if out.is_file() and receipt.is_file() and sha(out)==receipt.read_text().strip():return out
+ out.parent.mkdir(parents=True,exist_ok=True)
+ subprocess.run(['bash',str(ROOT/'scripts/compilar_game_over.sh'),commit,str(out)],check=True)
+ if not out.is_file() or out.stat().st_size<10000:raise RuntimeError('Game Over: compilación sin AppImage')
+ receipt.write_text(sha(out)+'\n')
+ LOCKDATA[str(out.relative_to(ROOT))]={'sha256':sha(out),'repo':rule['repo'],'commit':commit,'origin':'local-build'}
+ return out
+
 def cover_for(g,rule):
  target=ASSETS/g['cover']
  # Si una Release oficial fija el SHA, jamás reutilizar una carátula vieja.
  official=rule.get('cover_sha256')
+ if rule.get('cover_blob'):
+  git_blob(rule['repo'],rule['cover_blob'],target);return
+ if rule.get('cover_asset'):
+  src=release_asset({'repo':rule['repo'],'release':rule['release'],'asset':rule['cover_asset'],'sha256':official},require_digest=True)
+  target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,target);return
  if target.is_file() and target.stat().st_size>10000:
   if not official or sha(target)==official:return
-  target.rename(target.with_name(target.stem+'.rechazada-'+sha(target)[:12]+target.suffix))
+  quarantine(target)
   LOG.append(g['id']+': descartada carátula anterior, recuperando la oficial')
  repo=rule.get('repo')
  if rule.get('cover_url'):
@@ -170,17 +219,20 @@ def reparar_ejecutables_nzp(dest):
 
 def resolve_game(g):
  id=g['id'];rule=SOURCES[id];dest=dest_for(g)
+ if id=='port_game_over':
+  src=game_over_asset(rule)
+  if dest.is_file() and sha(dest)!=sha(src):quarantine(dest)
+  dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dest);dest.chmod(0o755);return
+ if rule.get('git_blob'):
+  if dest.is_file() and sha(dest)!=rule['sha256']:quarantine(dest)
+  git_blob(rule['repo'],rule['git_blob'],dest,rule['sha256']);return
  if dest.is_file() and dest.stat().st_size>100:
   if rule.get('sha256') and sha(dest)!=rule['sha256']:
-   if id=='circo_dimensional_2':
-    # Nunca reutilizar la edicion antigua de un jugador; conservarla por seguridad.
-    anterior=dest.with_name('juego_RECHAZADO_'+sha(dest)[:12]+'.AppImage')
-    if anterior.exists():
-     raise RuntimeError('Hay una copia anterior rechazada y otra AppImage distinta: '+str(dest))
-    dest.rename(anterior)
-    LOG.append('CD2: copia no oficial o antigua apartada en '+str(anterior)+'. Se descarga DOM+OLI v1.1.1.')
-   else:raise RuntimeError('Archivo integrado no coincide con SHA oficial: '+id)
-  else:return
+   quarantine(dest)
+  elif rule.get('sha256') or not rule.get('asset'):
+   if dest.suffix=='.AppImage':dest.chmod(0o755)
+   return
+  # Sin SHA fijado, consultar release en vez de aceptar archivo local antiguo.
  if 'ubuntu_package' in rule or 'freedoom' in rule or id=='open_tcrisis4':return
  if id=='open_librequake':
   zip_path=download(rule['url'],CACHE/'official'/'librequake-full.zip',rule.get('sha256',''))

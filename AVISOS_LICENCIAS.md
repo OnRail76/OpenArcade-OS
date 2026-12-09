@@ -5,7 +5,7 @@ terceros desde repositorios o Releases oficiales. Cada proyecto conserva su
 licencia. Se requiere comprobar licencias, atribuciones y condiciones de
 redistribución antes de distribuir una ISO públicamente.
 
-Los tres OPEN PORTS privados del usuario se descargan mediante `gh auth` con
+Los cinco OPEN PORTS privados del usuario se descargan mediante `gh auth` con
 sus credenciales **en Bazzite**; no se copia el token al contenedor. No se
 publican binarios privados en este ZIP.
 

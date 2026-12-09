@@ -296,7 +296,42 @@ chroot "$ROOTFS" sh -c 'cd /opt/tcw-arcade-os/open_arcade/tcrisis4/source && mak
 [[ -x $SRC/tc4-tribute3 ]] || { echo 'No se compiló T-Crisis 4';exit 3; }
 # Validación ELF/arquitectura/libretro dentro del sistema Live destino.
 chroot "$ROOTFS" python3 /opt/tcw-arcade-os/auditoria_runtime.py
-# Nada de modificar Plymouth, GRUB, VT ni forzar una resolución que el monitor no admita.
+# Plymouth: mantener la mecánica de arranque oficial de Xubuntu, pero con tema visual propio.
+# No se toca GRUB, VT ni resoluciones forzadas; únicamente se instala un tema OAOS.
+mkdir -p "$ROOTFS/usr/share/plymouth/themes/open-arcade-os"
+install -D -m0644 "$PROJECT/resources/branding/open_arcade_os_boot_logo.png"   "$ROOTFS/usr/share/plymouth/themes/open-arcade-os/open_arcade_os_boot_logo.png"
+cat > "$ROOTFS/usr/share/plymouth/themes/open-arcade-os/open-arcade-os.plymouth" <<'PLY'
+[Plymouth Theme]
+Name=Open Arcade OS
+Description=Boot splash for Open Arcade OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/open-arcade-os
+ScriptFile=/usr/share/plymouth/themes/open-arcade-os/open-arcade-os.script
+PLY
+cat > "$ROOTFS/usr/share/plymouth/themes/open-arcade-os/open-arcade-os.script" <<'PLYSC'
+Window.SetBackgroundTopColor(0.01, 0.02, 0.04);
+Window.SetBackgroundBottomColor(0.01, 0.02, 0.04);
+logo = Image("open_arcade_os_boot_logo.png");
+logo_sprite = Sprite(logo);
+fun refresh_callback ()
+{
+  w = Window.GetWidth();
+  h = Window.GetHeight();
+  iw = logo.GetWidth();
+  ih = logo.GetHeight();
+  logo_sprite.SetX((w - iw) / 2);
+  logo_sprite.SetY((h - ih) / 2 - 20);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+refresh_callback();
+PLYSC
+if chroot "$ROOTFS" command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  chroot "$ROOTFS" plymouth-set-default-theme -R open-arcade-os || true
+elif chroot "$ROOTFS" command -v update-alternatives >/dev/null 2>&1; then
+  chroot "$ROOTFS" update-alternatives --set default.plymouth     /usr/share/plymouth/themes/open-arcade-os/open-arcade-os.plymouth || true
+fi
 install -D -m0755 "$PROJECT/scripts/iniciar_selector.sh" "$ROOTFS/usr/local/bin/tcw-selector"
 install -D -m0644 "$PROJECT/scripts/tcw-selector.desktop" "$ROOTFS/etc/xdg/autostart/tcw-selector.desktop"
 install -D -m0644 "$PROJECT/scripts/49-tcw-power.rules" "$ROOTFS/etc/polkit-1/rules.d/49-tcw-power.rules"

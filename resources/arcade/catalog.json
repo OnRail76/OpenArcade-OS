@@ -171,6 +171,15 @@
     "kind": "retro"
   },
   {
+    "id": "hk98_sms",
+    "title": "HK98",
+    "platform": "MASTER SYSTEM",
+    "description": "V1.0 · Cinco zonas y cinco guardianes",
+    "cover": "covers/hk98_sms.png",
+    "section": "coleccion",
+    "kind": "retro"
+  },
+  {
     "id": "open_taisei",
     "section": "open_arcade",
     "title": "TAISEI PROJECT",
@@ -380,7 +389,7 @@
     "section": "coleccion",
     "title": "CIRCUS TONY",
     "platform": "ZX SPECTRUM 48K",
-    "description": "V1.0.1 · Nuevo en Arcade OS 0.1.16.22",
+    "description": "V1.1",
     "cover": "covers/circus_tony.png",
     "kind": "retro"
   },
@@ -416,7 +425,7 @@
     "section": "coleccion",
     "title": "ZERO VORTEX",
     "platform": "LINUX NATIVO · PYGAME",
-    "description": "V1.0.1 · Nuevo en Arcade OS 0.1.16.22",
+    "description": "V1.0.2 · JANUS · 1–2 jugadores · QUIT",
     "cover": "covers/zero_vortex.png",
     "kind": "native"
   },
@@ -427,6 +436,24 @@
     "platform": "OPEN ARCADE · LINUX NATIVO",
     "description": "V1.2.0 · Nuevo en Arcade OS 0.1.16.22",
     "cover": "covers/open_openlf2.png",
+    "kind": "native"
+  },
+  {
+    "id": "port_silent_shadow",
+    "title": "SILENT SHADOW — ARCADE EDITION",
+    "platform": "LINUX NATIVO · SDL2",
+    "description": "V1.1 · Arcade, Arcade+ y original",
+    "cover": "covers/port_silent_shadow.png",
+    "section": "open_ports",
+    "kind": "native"
+  },
+  {
+    "id": "port_game_over",
+    "title": "GAME OVER — ARCADE EDITION",
+    "platform": "LINUX NATIVO · SDL2",
+    "description": "V1.0 · Dos cargas · Mando",
+    "cover": "covers/port_game_over.png",
+    "section": "open_ports",
     "kind": "native"
   }
 ]

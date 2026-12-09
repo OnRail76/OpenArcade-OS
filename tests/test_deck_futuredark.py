@@ -47,7 +47,7 @@ class DeckTests(unittest.TestCase):
    self.assertEqual(raw[25],6,'El marco debe ser PNG RGBA')
    if Image is not None:
     rgba=Image.open(image).convert('RGBA')
-    for y in (70,90,120):
+    for y in ((150,175,205) if image.stem=='open_arcade_os' else (70,90,120)):
      for x in (560,760,960,1160,1360):
       self.assertLess(rgba.getpixel((x,y))[3],10,(image,x,y))
 

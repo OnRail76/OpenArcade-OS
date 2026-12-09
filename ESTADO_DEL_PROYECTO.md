@@ -1,19 +1,17 @@
-# Estado — Open Arcade OS / Xubuntu 26.04.1 XFCE
+# Estado R1.13 — 9 diciembre 2026
 
-- Base Xubuntu oficial, arranque R1.8 **probado en Cajas**. Esta versión de fuentes integra R1.9 LibreQuake, pero esa nueva ISO aún no se ha construido y probado.
-- 40 fichas, 25/12/3, auditoría de existencia superada, **no equivalen a 40 juegos probados**.
-- Cabecera del selector eliminada, nombre Open Arcade OS. Descripciones técnicas ocultas hasta aprobación.
-- XFCE queda tal cual. No modificar minimizado, ventanas ni Plymouth. Se vigilará en futuras pruebas.
-- QuakeSpasm SDL2 para LibreQuake: soporte de mando documentado; falta prueba.
-- PASTELITO y cualquier otro MSX por blueMSX, con hotkeys de avance rápido desactivadas solo para MSX; salto ESPACIO dentro del juego.
-- Contacto 2010: imagen oficial v1.3 obligatoria, descarga con SHA-256.
-- Circo Dimensional 2 v1.1.1 DOM+OLI SHA-256.
-- No publicar estable hasta verificar modo Live BIOS/UEFI, mando, sonido, apagado, emulación y los 40 juegos.
+43 fichas, 26/12/5. 51 pruebas automatizadas superadas y auditoría de estructura sin errores. La rama main remota ya contiene la base Xubuntu R1.10; la publicación R1.11 queda a cargo del usuario mediante el script. R1.8 arrancó anteriormente en Cajas según el documento de continuidad. R1.11 no tiene ISO construida ni verificación física. Game Over no tenía release al consultar y utiliza una compilación local candidata cuando no hay asset oficial. Las pruebas físicas de arranque, pantalla, 43 juegos, audio, mandos, apagado y hardware RX580 siguen pendientes.
 
-## Deck FutureDark superior
 
-- Cassette dibujado en la cabecera entre los marcos, sin alterar los PNG ni el escritorio XFCE.
-- Bobinas animadas únicamente cuando hay reproducción; VU L/R basados en medidas independientes de audio OGG, sincronizadas por posición de reproducción.
-- Reproducción automática aleatoria con bolsa de cinco pistas: ninguna se repite hasta terminar la vuelta, tampoco se repite al cambiar de vuelta.
-- No se añaden controles al cassette; se suprime el reproductor inferior. Las preferencias de audio existentes en Ajustes permanecen.
-- Prueba en pantalla 1080p y audio real Xubuntu pendiente; las comprobaciones unitarias cubren lógica y geometría.
+## Splash de arranque OAOS
+
+Esta revisión integra un tema visual propio de Plymouth (`open-arcade-os`) con el logotipo de Open Arcade OS, para sustituir el splash visual de Xubuntu sin alterar el mecanismo de arranque BIOS/UEFI ni forzar resoluciones.
+
+
+## R1.12 — Identidad visual oficial
+
+Nuevo marco Open Arcade OS RGBA 1920×1080, predeterminado en perfiles nuevos; se mantienen los otros tres estilos seleccionables y preferencias ya guardadas. Cassette y selector se ajustan proporcionalmente a la ventana transparente; VU cian/magenta, sin cambiar audio ni lógica de juegos. Se conserva el splash R1.11.1 sin cambios. No se ha ejecutado Pygame ni arrancado una ISO en este entorno.
+
+## R1.13 — 9 diciembre 2026
+
+Circus Tony V1.1 y Game Over V1.0 AppImage oficial fijados mediante SHA-256. No se compila Game Over automáticamente con el manifiesto actual. Se conservan los 43 juegos, cuatro temas, cassette y remasterizador de R1.12. Los apartados históricos describen revisiones anteriores.

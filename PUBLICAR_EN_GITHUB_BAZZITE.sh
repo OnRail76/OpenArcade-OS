@@ -10,15 +10,12 @@ python3 -m unittest discover -s "$SRC/tests" -p 'test_*.py' -q
 bash -n "$SRC/CREAR_ISO_XUBUNTU_BAZZITE.sh" "$SRC/scripts/remasterizar_en_ubuntu.sh"
 python3 "$SRC/scripts/auditar_constructor.py" --estructura
 gh auth status >/dev/null || { echo 'Autentícate con gh auth login' >&2; exit 2; }
-# Verificar que la rama de archivo Debian creada antes de la migración sigue existiendo.
-if ! git ls-remote --heads "https://github.com/$REPO.git" archive/debian-0.1.16 | grep -q archive/debian-0.1.16; then
-  echo '[BLOQUEO] No encuentro archive/debian-0.1.16: no borraré historia Debian.' >&2; exit 3
-fi
 TEMP="$(mktemp -d "${TMPDIR:-/tmp}/openarcade-github.XXXXXXXX")"
 trap 'echo "[OAOS] Copia temporal de git: $TEMP (puedes borrarla tras verificar GitHub)."' EXIT
 # gh respeta la cuenta del usuario; solo trabaja en una copia temporal nueva.
 gh repo clone "$REPO" "$TEMP/repo"
 cd "$TEMP/repo"
+OLD=$(git rev-parse HEAD)
 [[ "$(git branch --show-current)" == main ]] || { echo '[BLOQUEO] Rama remota principal inesperada';exit 3; }
 [[ "$(git remote get-url origin)" == *"$REPO"* ]] || { echo '[BLOQUEO] Repositorio inesperado';exit 3; }
 # Retirar del nuevo HEAD toda la base Debian. Queda conservada en archive/debian-0.1.16.
@@ -31,6 +28,10 @@ rsync -a --exclude .git --exclude cache --exclude work --exclude dist \
  --exclude __pycache__ --exclude '*.pyc' --exclude '*.antes_*' \
  --exclude '*.bak' --exclude '*.rechazada-*' --exclude '*.parcial' \
  --exclude '*.AppImage' --exclude '*.exe' --exclude '*.so' \
+ --exclude '/resources/arcade/open_ports/' --exclude '/resources/arcade/open_arcade/' \
+ --exclude '/resources/arcade/retroarch/cores/' --exclude '/resources/arcade/retroarch/system/' \
+ --exclude '/resources/arcade/covers/port_*.png' \
+ --exclude '/resources/arcade/games/*/' --include '/resources/arcade/games/' \
  "$SRC/" ./
 # Nunca publicar accidentalmente juegos propietarios descargados / ejecutables privados.
 if find resources/arcade -type f \( -name '*.AppImage' -o -name '*.exe' -o -name '*.so' \) | grep -q .; then
@@ -42,8 +43,12 @@ echo '--- Cambios que se publicarán ---'
 git diff --cached --stat
 if git diff --cached --quiet;then echo 'GitHub ya coincide con el constructor';exit 0;fi
 # Utiliza la identidad git configurada en Bazzite; no inventamos autor.
-git commit -m 'Open Arcade OS: Xubuntu 26.04.1 XFCE constructor; LibreQuake, MSX, portada y arranque'
-git push origin main
+BACKUP="archive/pre-r113-$(date -u +%Y%m%dT%H%M%SZ)-${OLD:0:8}"
+git push origin "$OLD:refs/heads/$BACKUP"
+[[ $(git ls-remote origin "refs/heads/$BACKUP" | cut -f1) == "$OLD" ]]
+git commit -m 'Open Arcade OS R1.13: Circus Tony V1.1 y Game Over oficial, 43 juegos'
+git push origin HEAD:refs/heads/main
+[[ $(git ls-remote origin refs/heads/main | cut -f1) == $(git rev-parse HEAD) ]]
 echo '[OAOS] Publicado en https://github.com/OnRail76/OpenArcade-OS'
-echo '[OAOS] Historico Debian: rama archive/debian-0.1.16'
+echo "[OAOS] Respaldo: $BACKUP"
 echo '[OAOS] No se ha publicado una release estable ni se han subido archivos de los juegos privados.'

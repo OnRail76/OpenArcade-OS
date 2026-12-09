@@ -65,7 +65,7 @@
     "repo": "OnRail76/Tarraco",
     "release": "v1.4",
     "asset": "TARRACO_128_V140.tap",
-    "sha256": "",
+    "sha256": "380f43ed99d5e80f4272f149124eff2dafce75107d7e508414669650112df6ad",
     "cover_url": "https://raw.githubusercontent.com/OnRail76/Tarraco/v1.0.1/proyecto/arte_oficial/TARRACO_CARATULA_OFICIAL_ZX128K_ULTRA_HD.png",
     "cover_sha256": null
   },
@@ -90,10 +90,10 @@
   "red_abyss_leviathan": {
     "repo": "OnRail76/Red-Abyss-Leviathan",
     "release": "v1.0",
-    "asset": "RED_ABYSS_LEVIATHAN_V1.0_PLUS3_FAST.dsk",
-    "sha256": "",
-    "cover_url": "https://raw.githubusercontent.com/OnRail76/Red-Abyss-Leviathan/v1.0/arte/RED_ABYSS_LEVIATHAN_CARATULA.jpg",
-    "cover_sha256": null
+    "sha256": "ff1596e26a0bd13c508771ba14849f9dc83283d064f6acfd4361f37d9a8ee62a",
+    "cover_sha256": null,
+    "git_blob": "cee06bcb1dd89a29fbe652f091d0570f0c773bf0",
+    "cover_blob": "aac8c71d1de7a8f67e4c94a4fb1681ddf8ab79d7"
   },
   "punks_dont_die": {
     "repo": "OnRail76/Punks-Dont-Die",
@@ -103,9 +103,9 @@
   },
   "circus_tony": {
     "repo": "OnRail76/Circus-Tony-ZX",
-    "release": "v1.0.1",
+    "release": "v1.1",
     "asset": "circus_tony.tap",
-    "sha256": "102f860fdc8d35af3dc751d746d270452bb8e413fbad102abce5d2624747f50b"
+    "sha256": "ede7e3d6db12803d2fa5a378ceadbdea7b5c2b05bdad7cb5d1402c2b91cc9c66"
   },
   "vortice_cero": {
     "repo": "OnRail76/Vortice-Cero",
@@ -117,7 +117,7 @@
     "repo": "OnRail76/PASTELITO",
     "release": "V1.0",
     "asset": "PASTELITO.ROM",
-    "sha256": ""
+    "sha256": "3cff597ec409a8d5e94c4a3f6ca15a23d89a5f7efb69bd7a30dd69f0387b4204"
   },
   "neptuno_hucard": {
     "repo": "OnRail76/Neptuno-Ataca-HUCard-Edition",
@@ -127,15 +127,17 @@
   },
   "zero_vortex": {
     "repo": "OnRail76/Zero-Vortex",
-    "release": "V1.0.1",
-    "asset": "Zero_Vortex_V1.0.1_x86_64.AppImage",
-    "sha256": "64fb1bbbd6311b6976de0b4ccc79520601bc275ea9097e8ba44c2f327ec60c9a"
+    "release": "V1.0.2",
+    "asset": "Zero_Vortex_V1.0.2_x86_64.AppImage",
+    "sha256": "e367dcd4d3e1ff173e1e4642ae8f2b199f4953f515348bea91124b4161c71a7e",
+    "cover_url": "https://github.com/OnRail76/Zero-Vortex/releases/download/V1.0.2/ZERO_VORTEX_CARATULA_JANUS.png",
+    "cover_sha256": "b9cffce17c23864bc4a927b9353a7c6b541162a8238679d4a4ca45101b59c507"
   },
   "contacto_2010": {
     "repo": "OnRail76/Contacto-2010",
     "release": "v1.3",
     "asset": "Contacto_2010_V1.3-x86_64.AppImage",
-    "sha256": "",
+    "sha256": "e022d88fd2ee3e82ceca018eec7062f7019c36e3440c029e8c98366748c48483",
     "cover_url": "https://github.com/OnRail76/Contacto-2010/releases/download/v1.3/CONTACTO_2010_CARATULA_OFICIAL_4K.png",
     "cover_sha256": "9311af409463db1649bd5d618df78b383d75d3d0b0e312ac2c4726abf8e8e86f"
   },
@@ -143,7 +145,9 @@
     "repo": "OnRail76/Circo-Dimensional-2",
     "release": "v1.1.1",
     "asset": "Circo_Dimensional_2_v1.1.1_x86_64.AppImage",
-    "sha256": "be43d3c567bfe304306d04f6ecc43ebc598c12334642a673c75aecbd05b56e23"
+    "sha256": "be43d3c567bfe304306d04f6ecc43ebc598c12334642a673c75aecbd05b56e23",
+    "cover_asset": "caratula_oficial.png",
+    "cover_sha256": "2c66f203a60a8d2779396f4bf47188dfc773159d3ff448300c6586bcf956d0d0"
   },
   "port_bionic_police": {
     "repo": "OnRail76/Bionic-Police-Enhanced",
@@ -155,7 +159,9 @@
     "repo": "OnRail76/KRLP-ArcadeOS",
     "release": "v1.0",
     "asset": "KRLP-V1.0-linux-x86_64.AppImage",
-    "sha256": "d2ee88649e62af1ae399eb2acdbd78e91ca5dedf9103300a13b264a65f2b3b5f"
+    "sha256": "d2ee88649e62af1ae399eb2acdbd78e91ca5dedf9103300a13b264a65f2b3b5f",
+    "cover_asset": "KRLP-V1.0-cover.png",
+    "cover_sha256": "8ebbc4f276b413e3b14492f10d225074d6d219cdd2655e44b100e832d68fcd03"
   },
   "port_super_freddy": {
     "repo": "OnRail76/Super-Freddy-Hardest-Overdrive",
@@ -177,37 +183,37 @@
     "repo": "OnRail76/La-Noche-De-Los-Strigoi",
     "release": "V1.2",
     "asset": "Strigoi_130XE.xex",
-    "sha256": ""
+    "sha256": "07cfc08cc73f47991b66849c9047d1b494bd1b2275bd0e409ed535f24fa3abe5"
   },
   "sdi86": {
-    "repo": "OnRail76/SDI-86-Protocolo-Final",
+    "repo": "OnRail76/SDI-86-PROTOCOLO-FINAL",
     "release": "v1.0",
     "asset": "SDI_130XE.xex",
-    "sha256": ""
+    "sha256": "da0b6694f7c7df324f2b9c8965258ee321e3bc3fc9f01732fc11a21d4bdcc52e"
   },
   "vortice_5": {
     "repo": "OnRail76/Vortice-5",
     "release": "v1.0",
     "asset": "vortice5.xex",
-    "sha256": ""
+    "sha256": "7fa09177294f9fa2b643a8a828acc4e06ce57ca51eda59cf1f8082451b7b9fad"
   },
   "vortice_6": {
     "repo": "OnRail76/Vortice-6",
     "release": "v1.0",
     "asset": "vortice6.car",
-    "sha256": ""
+    "sha256": "6461f020a6e339973b32077c1ac84e2c5190c9ef13ecc22fbb09a171e202d278"
   },
   "zak_attack": {
     "repo": "OnRail76/ZAK-ATTACK",
     "release": "v1.0",
     "asset": "zakattack.xex",
-    "sha256": ""
+    "sha256": "9456dd255e5a157a746c2e8ca725f098f36ce0277cf05457ef8fdf56b5b4f109"
   },
   "willow_sms": {
-    "repo": "OnRail76/Willows-Flatulent-Adventure",
-    "release": "",
+    "repo": "OnRail76/Willow-s-Flatulent-Adventure",
+    "release": "v1.0",
     "asset": "Willows_Flatulent_Adventure.sms",
-    "sha256": ""
+    "sha256": "10f420975e654e1cbc8b7e6477b3e428d457e53668941cd42dbcd0fd5458e9cd"
   },
   "open_taisei": {
     "repo": "taisei-project/taisei",
@@ -257,5 +263,27 @@
       "repo": "https://github.com/OnRail76/T-Crisis-4",
       "commit": ""
     }
+  },
+  "hk98_sms": {
+    "repo": "OnRail76/HK98-Master-System",
+    "release": "v1.0",
+    "asset": "hk98_v1.0.sms",
+    "sha256": "691bd26ea64bec393cff8cd45de48357cb44268e0c4c6790adb1e6cb8ad69534",
+    "cover_blob": "8dacba74dfd382fedfb91c6ebcc81ad17461da1b"
+  },
+  "port_silent_shadow": {
+    "repo": "OnRail76/Silent-Shadow-Arcade-Edition",
+    "release": "v1.1",
+    "asset": "SilentShadow-V1.1-x86_64.AppImage",
+    "sha256": "f151978bd09905b8753482f336ec5bfd67b227ba90a19fd165cd87bea2f0aa85",
+    "cover_blob": "dcc1d1bd6ff7c6c81fad9456f3aec3b626322e38"
+  },
+  "port_game_over": {
+    "repo": "OnRail76/Game-Over-AE",
+    "release": "v1.0",
+    "asset": "GameOver_AE_v1.0_x86_64.AppImage",
+    "sha256": "283e12483ab0869fae67ac13c8b33fcc81b3ff53552b4babc0477fc7d5a6d348",
+    "source_commit": "de46a6254aadef0e10e8146fb5dbcb09aae203bf",
+    "cover_blob": "fd819d443f5c7d1705c5ba01a267660b39ab80b2"
   }
 }

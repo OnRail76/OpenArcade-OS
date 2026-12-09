@@ -1,3 +1,5 @@
+> Histórico R1–R1.10; para el catálogo actual de 43 juegos consultar AUDITORIA_R1_11.md.
+
 # Auditoría técnica previa — Xubuntu 26.04.1 constructor R1
 
 Fecha: 7/12/2026. **Dictamen: APTO PARA REVISIÓN Y PRUEBAS DE CONSTRUCCIÓN;

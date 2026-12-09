@@ -1,3 +1,5 @@
+> Histórico R1–R1.10; para el catálogo actual de 43 juegos consultar AUDITORIA_R1_11.md.
+
 # Descripciones de juegos — pendientes de aprobación
 
 Open Arcade OS muestra el título y el sistema; las sinopsis no se muestran mientras no se aprueben.
